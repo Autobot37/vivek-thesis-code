@@ -1,0 +1,35 @@
+\chapter{Literature Review}
+\lhead{Chapter 2. \emph{Literature Review}}
+\label{ch:lit}
+
+This chapter reviews work in four areas that inform the project: study habits and academic stress, AI tutoring in higher education, generative AI in education and its risks, and the technical methods used to build the prototype.
+
+\section{Study habits, time management and academic stress}
+\citet{broadbent2015self} systematically reviewed studies of self-regulated learning in online higher education and found that time management, metacognition, effort regulation and critical thinking were positively associated with academic achievement, while rehearsal, elaboration and organisation showed weaker effects. \citet{misra2000college} surveyed college students and found that time-management behaviours were associated with lower academic stress, with a stronger buffering effect than leisure satisfaction. Together these results suggest that help with planning and organising study time is a reasonable target for a support tool, which is why study plans and assignment prioritisation are core tasks of the prototype.
+
+\section{AI tutoring in higher education}
+\citet{kulik2016effectiveness} meta-analysed 50 controlled evaluations of intelligent tutoring systems and found that students who received intelligent tutoring outperformed students in conventional classes in most of the studies, with a median effect size of about two thirds of a standard deviation. Such systems, however, were expensive to build because each one encoded a specific subject. \citet{zawacki2019systematic} reviewed 146 studies of AI applications in higher education, grouped them into profiling and prediction, assessment and evaluation, adaptive systems and personalisation, and intelligent tutoring systems, and observed weak connections to pedagogical theory and little critical reflection on ethical risks.
+
+\section{Generative AI in education: benefits and risks}
+Large language models remove the need to hand-build subject knowledge. \citet{kasneci2023chatgpt} describe opportunities such as personalised explanations and practice material, and challenges including the need for new competencies, possible bias, over-reliance, and privacy. Language models can also produce fluent but unsupported content, known as hallucination~\citep{ji2023hallucination}, which is why the prototype always reminds students to verify important facts. \citet{cotton2024chatting} discuss the academic-integrity risks of chatbots that can write assignments for students. Most directly relevant, \citet{bastani2025generative} ran a field experiment in high-school mathematics: students with a standard GPT-4 interface improved their practice performance but performed worse than a control group once access was removed, whereas a tutor version designed to give hints rather than answers largely removed this harm. This supports designing a study assistant that guides with methods and hints instead of handing over finished solutions.
+
+\section{Summary of reviewed literature}
+\begin{table}[H]\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+Source & Type & Main finding & Relevance to this project \\\midrule
+\citet{broadbent2015self} & Systematic review & Time management and metacognition relate to achievement & Study planning as a core task \\
+\citet{misra2000college} & Student survey & Time management relates to lower academic stress & Planning and healthy routines \\
+\citet{kulik2016effectiveness} & Meta-analysis, 50 evaluations & Tutoring systems usually improve outcomes & Motivation for tutoring support \\
+\citet{zawacki2019systematic} & Systematic review, 146 studies & Little pedagogy and risk reflection in AI-in-HE research & Explicit safety and scope limits \\
+\citet{kasneci2023chatgpt} & Position paper & Opportunities and challenges of LLMs in education & Framing of benefits and risks \\
+\citet{ji2023hallucination} & Survey & LLMs can generate unsupported content & ``Check it'' verification line \\
+\citet{cotton2024chatting} & Discussion paper & Chatbots threaten academic integrity & Hints instead of finished homework \\
+\citet{bastani2025generative} & Field experiment & Unguarded chatbot can harm learning; guarded tutor does not & Guided, hint-based design \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the reviewed literature.}
+\end{table}
+
+\section{Technical background}
+The prototype builds on the Transformer architecture~\citep{vaswani2017attention} and on parameter-efficient fine-tuning. Low-Rank Adaptation (LoRA)~\citep{hu2021lora} freezes the pretrained weights and trains small low-rank update matrices, and QLoRA~\citep{dettmers2023qlora} does so on top of a 4-bit quantised base model, which makes fine-tuning an 8-billion-parameter model feasible on a single GPU. The base model is Qwen3~\citep{yang2025qwen3}. Behaviour that is normally elicited with a long prompt can be moved into the weights by training on the prompted model's outputs without the prompt, a technique known as context distillation~\citep{askell2021general,snell2022context}. Training used the Hugging Face Transformers~\citep{wolf2020transformers} and PEFT~\citep{peft} libraries with bitsandbytes 4-bit quantisation, and inference is served with vLLM~\citep{kwon2023vllm}.

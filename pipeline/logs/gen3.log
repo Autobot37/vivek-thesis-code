@@ -1,0 +1,451 @@
+✓ Initialized. View run at 
+https://modal.com/apps/shivaquestlab/main/ap-SyHYsyYt3R6Tlqdh0xMctZ
+✓ Created objects.
+├── 🔨 Created mount 
+│   C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-works
+│   paces\6c06fa6e-be3a-4a8c-ae4b-32ede6c3755c\846f8373-6743-4df1-884b-bd1719d3
+│   d64e\scratch-2026-10-28-b09d4d\student-assistant\modal_app.py
+├── 🔨 Created mount 
+│   C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-works
+│   paces\6c06fa6e-be3a-4a8c-ae4b-32ede6c3755c\846f8373-6743-4df1-884b-bd1719d3
+│   d64e\scratch-2026-10-28-b09d4d\student-assistant\dashboard.html
+├── 🔨 Created mount PythonPackage:common
+├── 🔨 Created function train.
+├── 🔨 Created function generate.
+├── 🔨 Created function load_eval.
+├── 🔨 Created function run_model.
+├── 🔨 Created function save_report.
+├── 🔨 Created web function serve => 
+│   https://shivaquestlab--study-assistant-serve-dev.us-east.modal.run
+└── 🔨 Created web function web => 
+    https://shivaquestlab--study-assistant-web-dev.us-east.modal.run
+(MainProcess pid=2) INFO 10-28 11:28:58 [api_utils.py:286] non-default args: {'max_model_len': 4096, 'gpu_memory_utilization': 0.9, 'disable_log_stats': True, 'model': 'Qwen/Qwen3-8B'}
+(MainProcess pid=2) WARNING 10-28 11:29:08 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=2) INFO 10-28 11:29:08 [model.py:733] Resolved architecture: Qwen3ForCausalLM
+(MainProcess pid=2) INFO 10-28 11:29:08 [model.py:2152] Using max model len 4096
+(MainProcess pid=2) INFO 10-28 11:29:08 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=16384.
+(MainProcess pid=2) INFO 10-28 11:29:08 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+
+[1AFetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 1056.31it/s]
+(EngineCore pid=29) INFO 10-28 11:29:11 [core.py:133] Initializing a V1 LLM engine (v0.32.0) with config: model='Qwen/Qwen3-8B', speculative_config=None, tokenizer='Qwen/Qwen3-8B', skip_tokenizer_init=False, tokenizer_mode=auto, revision=main, tokenizer_revision=main, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=4096, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen3-8B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=29) INFO 10-28 11:29:12 [parallel_state.py:1906] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_2ce43fbb12534ea0bab3ea802f1b61b5 backend=nccl
+(EngineCore pid=29) INFO 10-28 11:29:12 [parallel_state.py:2350] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=29) INFO 10-28 11:29:12 [gpu_worker.py:518] Using V2 Model Runner
+(EngineCore pid=29) INFO 10-28 11:29:13 [model_runner.py:392] Loading model from scratch...
+(EngineCore pid=29) INFO 10-28 11:29:14 [cuda.py:506] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=29) INFO 10-28 11:29:14 [flash_attn.py:1117] Using FlashAttention version 3
+(EngineCore pid=29) INFO 10-28 11:29:15 [base_loader.py:82] Initializing model took 2.201708 seconds
+(EngineCore pid=29) INFO 10-28 11:30:16 [weight_utils.py:532] Time spent downloading weights for Qwen/Qwen3-8B: 60.681179 seconds
+(EngineCore pid=29) INFO 10-28 11:30:16 [weight_utils.py:1108] Filesystem type for checkpoints: 9P. Checkpoint size: 15.26 GiB. Available RAM: 1017.40 GiB.
+(EngineCore pid=29) INFO 10-28 11:30:16 [weight_utils.py:1131] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/5 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  20% Completed | 1/5 [00:00<00:02,  1.55it/s]
+Loading safetensors checkpoint shards:  40% Completed | 2/5 [00:01<00:02,  1.43it/s]
+Loading safetensors checkpoint shards:  60% Completed | 3/5 [00:02<00:01,  1.41it/s]
+Loading safetensors checkpoint shards:  80% Completed | 4/5 [00:02<00:00,  1.48it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:02<00:00,  1.89it/s]
+Loading safetensors checkpoint shards: 100% Completed | 5/5 [00:02<00:00,  1.67it/s]
+
+(EngineCore pid=29) INFO 10-28 11:30:19 [default_loader.py:501] Loading weights took 3.03 seconds
+(EngineCore pid=29) INFO 10-28 11:30:20 [model_runner.py:424] Model loading took 15.27 GiB memory and 67.881906 seconds
+(EngineCore pid=29) INFO 10-28 11:30:20 [topk_topp_sampler.py:124] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=29) INFO 10-28 11:30:20 [utils.py:347] Using LBNHC KV cache layout.
+(EngineCore pid=29) INFO 10-28 11:30:22 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=29) INFO 10-28 11:30:31 [backends.py:1104] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/130dc7fd8d/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=29) INFO 10-28 11:30:31 [backends.py:1166] [backbone] Dynamo bytecode transform time: 9.32 s
+(EngineCore pid=29) INFO 10-28 11:30:56 [backends.py:398] [backbone] Compiling a graph for compile range (1, 16384) takes 24.18 s
+(EngineCore pid=29) INFO 10-28 11:31:00 [backends.py:927] collected artifacts: 37 entries, 3 artifacts, 5905494 bytes total
+(EngineCore pid=29) INFO 10-28 11:31:00 [decorators.py:743] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/a6bc8b393a37bf7281fda3fc93be8addb0a041fabc9a5242b1aa19a4e9bb163d/rank_0_0/model
+(EngineCore pid=29) INFO 10-28 11:31:00 [monitor.py:62] [backbone] torch.compile took 37.68 s in total
+(EngineCore pid=29) INFO 10-28 11:31:00 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.23 s
+
+[1ACapturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:10,  4.88it/s]
+[1ACapturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:10,  4.53it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:06,  6.78it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:05,  8.04it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:05,  8.14it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:05,  8.20it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:04,  9.60it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:04,  9.23it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:01<00:03, 10.33it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:01<00:03, 11.21it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 12.02it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:02<00:02, 11.64it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:02<00:02, 12.08it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:02<00:02, 12.56it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:02<00:02, 11.63it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:02<00:01, 11.96it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:02<00:01, 12.39it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:03<00:01, 12.11it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:03<00:01, 11.34it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:03<00:01, 10.76it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:04<00:01,  6.85it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:04<00:01,  7.22it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:04<00:01,  8.52it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:04<00:00,  9.68it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:04<00:00,  9.29it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:04<00:00, 10.28it/s]
+[1ACapturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:05<00:00, 11.41it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:05<00:00, 11.81it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:05<00:00,  9.87it/s]
+
+[1ACapturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]
+[1ACapturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 16.01it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00, 15.99it/s]
+(EngineCore pid=29) INFO 10-28 11:31:09 [model_runner.py:1127] Graph capturing finished in 6 secs, took 0.60 GiB
+(EngineCore pid=29) INFO 10-28 11:31:09 [gpu_worker.py:759] Available KV cache memory: 52.67 GiB
+(EngineCore pid=29) INFO 10-28 11:31:09 [gpu_worker.py:774] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8885 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9115. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=29) INFO 10-28 11:31:09 [kv_cache_utils.py:2327] GPU KV cache size: 383,552 tokens, Maximum concurrency for 4,096 tokens per request: 93.64x
+(EngineCore pid=29) INFO 10-28 11:31:09 [kernel_warmup.py:176] JIT kernel warmup starting.
+(EngineCore pid=29) INFO 10-28 11:31:09 [kernel_warmup.py:189] JIT kernel warmup finished in 0.00s.
+Process EngineCore:
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510] EngineCore failed to start.
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510] Traceback (most recent call last):
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1482, in run_engine_core
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1194, in __init__
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     super().__init__(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 157, in __init__
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 379, in _initialize_kv_caches
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     self.model_executor.compile_or_warm_up_model()
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/executor/abstract.py", line 141, in compile_or_warm_up_model
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     compilation_times: list[CompilationTimes] = self.collective_rpc(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                                                 ^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/serial_utils.py", line 508, in run_method
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 955, in compile_or_warm_up_model
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     warmup_kernels(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/warmup.py", line 240, in warmup_kernels
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     _warmup_kernels(model_runner, worker_execute_model, worker_sample_tokens)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/warmup.py", line 381, in _warmup_kernels
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     worker_sample_tokens(grammar_output)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 1298, in sample_tokens
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return self.model_runner.sample_tokens(grammar_output)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return func(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/eplb_utils.py", line 52, in wrapper
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     result = fn(self, *args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]              ^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 2137, in sample_tokens
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     sampler_output, num_sampled, num_rejected = self.sample(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                                                 ^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 1642, in sample
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     sampler_output = self.sampler(logits, input_batch)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/sample/sampler.py", line 154, in __call__
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     sampled, processed_logits = self.sample(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                                 ^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/sample/sampler.py", line 317, in sample
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return self._sample_random(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/sample/sampler.py", line 339, in _sample_random
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     sampled = flashinfer_sample(processed_logits, top_k, top_p).to(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 613, in flashinfer_sample
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/api_logging.py", line 2348, in _auto_dump_wrapper
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return _inner(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/sampling.py", line 1547, in top_k_top_p_sampling_from_logits
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     masked_logits = top_k_mask_logits(logits, top_k)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/api_logging.py", line 2348, in _auto_dump_wrapper
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return _inner(*args, **kwargs)
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/sampling.py", line 1974, in top_k_mask_logits
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     return get_sampling_module().top_k_mask_logits(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/sampling.py", line 68, in get_sampling_module
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     module = gen_sampling_module().build_and_load()
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/core.py", line 335, in build_and_load
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     self.build()
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/core.py", line 562, in build
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     self.write_ninja()
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/core.py", line 490, in write_ninja
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     content = generate_ninja_build_for_op(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/cpp_ext.py", line 250, in generate_ninja_build_for_op
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     cuda_home = get_cuda_path()
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]                 ^^^^^^^^^^^^^^^
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]   File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/cpp_ext.py", line 61, in get_cuda_path
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510]     raise RuntimeError(
+(EngineCore pid=29) ERROR 10-28 11:31:11 [core.py:1510] RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/local/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1514, in run_engine_core
+    raise e
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1482, in run_engine_core
+    engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 1194, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 157, in __init__
+    kv_cache_config = self._initialize_kv_caches(vllm_config)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core.py", line 379, in _initialize_kv_caches
+    self.model_executor.compile_or_warm_up_model()
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/executor/abstract.py", line 141, in compile_or_warm_up_model
+    compilation_times: list[CompilationTimes] = self.collective_rpc(
+                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/executor/uniproc_executor.py", line 103, in collective_rpc
+    result = run_method(self.driver_worker, method, args, kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/serial_utils.py", line 508, in run_method
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 955, in compile_or_warm_up_model
+    warmup_kernels(
+  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/warmup.py", line 240, in warmup_kernels
+    _warmup_kernels(model_runner, worker_execute_model, worker_sample_tokens)
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/warmup.py", line 381, in _warmup_kernels
+    worker_sample_tokens(grammar_output)
+  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu_worker.py", line 1298, in sample_tokens
+    return self.model_runner.sample_tokens(grammar_output)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/eplb_utils.py", line 52, in wrapper
+    result = fn(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 2137, in sample_tokens
+    sampler_output, num_sampled, num_rejected = self.sample(
+                                                ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/model_runner.py", line 1642, in sample
+    sampler_output = self.sampler(logits, input_batch)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/sample/sampler.py", line 154, in __call__
+    sampled, processed_logits = self.sample(
+                                ^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/sample/sampler.py", line 317, in sample
+    return self._sample_random(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/worker/gpu/sample/sampler.py", line 339, in _sample_random
+    sampled = flashinfer_sample(processed_logits, top_k, top_p).to(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/sample/ops/topk_topp_sampler.py", line 613, in flashinfer_sample
+    next_token_ids = flashinfer.sampling.top_k_top_p_sampling_from_logits(
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/api_logging.py", line 2348, in _auto_dump_wrapper
+    return _inner(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/sampling.py", line 1547, in top_k_top_p_sampling_from_logits
+    masked_logits = top_k_mask_logits(logits, top_k)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/api_logging.py", line 2348, in _auto_dump_wrapper
+    return _inner(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/sampling.py", line 1974, in top_k_mask_logits
+    return get_sampling_module().top_k_mask_logits(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/sampling.py", line 68, in get_sampling_module
+    module = gen_sampling_module().build_and_load()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/core.py", line 335, in build_and_load
+    self.build()
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/core.py", line 562, in build
+    self.write_ninja()
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/core.py", line 490, in write_ninja
+    content = generate_ninja_build_for_op(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/cpp_ext.py", line 250, in generate_ninja_build_for_op
+    cuda_home = get_cuda_path()
+                ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/flashinfer/jit/cpp_ext.py", line 61, in get_cuda_path
+    raise RuntimeError(
+RuntimeError: Could not find nvcc and default cuda_home='/usr/local/cuda' doesn't exist
+(MainProcess pid=2) INFO 10-28 11:31:11 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 947, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 172, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 225, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/modal_app.py", line 46, in generate
+    llm = LLM(BASE_MODEL, max_model_len=4096, gpu_memory_utilization=0.9)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/entrypoints/llm.py", line 342, in __init__
+    self.llm_engine = LLMEngine.from_engine_args(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/llm_engine.py", line 191, in from_engine_args
+    return cls(
+           ^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/llm_engine.py", line 116, in __init__
+    self.engine_core = EngineCoreClient.make_client(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 126, in make_client
+    return SyncMPClient(
+           ^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py", line 175, in sync_wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 925, in __init__
+    super().__init__(
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py", line 682, in __init__
+    with launch_core_engines(
+  File "/usr/local/lib/python3.11/contextlib.py", line 144, in __exit__
+    next(self.gen)
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/utils.py", line 1351, in launch_core_engines
+    wait_for_engine_startup(
+  File "/usr/local/lib/python3.11/site-packages/vllm/v1/engine/utils.py", line 1431, in wait_for_engine_startup
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+Stopping app - uncaught exception raised locally: RuntimeError('Engine core initialization failed. See root cause above. Failed core proc(s): {}').
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-works │
+│ paces\6c06fa6e-be3a-4a8c-ae4b-32ede6c3755c\846f8373-6743-4df1-884b-bd1719d3 │
+│ d64e\scratch-2026-10-28-b09d4d\student-assistant\modal_app.py:90 in         │
+│ generate_data                                                               │
+│                                                                             │
+│    89 def generate_data(n: int = 100):                                      │
+│ >  90 │   print(generate.remote(n))                                         │
+│    91                                                                       │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_object.py:46 in wrapped                                                │
+│                                                                             │
+│    45 │   │   await self.hydrate()                                          │
+│ >  46 │   │   return await method(self, *args, **kwargs)                    │
+│    47                                                                       │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_functions.py:1769 in remote                                            │
+│                                                                             │
+│   1768 │   │                                                                │
+│ > 1769 │   │   return await self._call_function(args, kwargs)               │
+│   1770                                                                      │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_functions.py:1713 in _call_function                                    │
+│                                                                             │
+│   1712 │   │                                                                │
+│ > 1713 │   │   return await invocation.run_function()                       │
+│   1714                                                                      │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_functions.py:496 in run_function                                       │
+│                                                                             │
+│    495 │   │   │   # No more retries left.                                  │
+│ >  496 │   │   │   return await _process_result(                            │
+│    497 │   │   │   │   await_response.output.result, await_response.output. │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_utils\function_utils.py:527 in _process_result                         │
+│                                                                             │
+│   526 │   │   │                                                             │
+│ > 527 │   │   │   raise exc_with_hints(exc)                                 │
+│   528                                                                       │
+│                                                                             │
+│     ...Remote call to Modal Function (ta-01M614A0C7TC27JV3P7H1F175R)...     │
+│                                                                             │
+│ /root/modal_app.py:46 in generate                                           │
+│                                                                             │
+│ > 46 llm = LLM(BASE_MODEL, max_model_len=4096, gpu_memory_utilization=0.9)  │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/entrypoints/llm.py:342 in      │
+│ __init__                                                                    │
+│                                                                             │
+│ > 342 self.llm_engine = LLMEngine.from_engine_args(                         │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/v1/engine/llm_engine.py:191 in │
+│ from_engine_args                                                            │
+│                                                                             │
+│ > 191 return cls(                                                           │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/v1/engine/llm_engine.py:116 in │
+│ __init__                                                                    │
+│                                                                             │
+│ > 116 self.engine_core = EngineCoreClient.make_client(                      │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py:126   │
+│ in make_client                                                              │
+│                                                                             │
+│ > 126 return SyncMPClient(                                                  │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/tracing/otel.py:175 in         │
+│ sync_wrapper                                                                │
+│                                                                             │
+│ > 175 return func(*args, **kwargs)                                          │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py:925   │
+│ in __init__                                                                 │
+│                                                                             │
+│ > 925 super().__init__(                                                     │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/v1/engine/core_client.py:682   │
+│ in __init__                                                                 │
+│                                                                             │
+│ > 682 with launch_core_engines(                                             │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/contextlib.py:144 in __exit__                     │
+│                                                                             │
+│ > 144 next(self.gen)                                                        │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/v1/engine/utils.py:1351 in     │
+│ launch_core_engines                                                         │
+│                                                                             │
+│ > 1351 wait_for_engine_startup(                                             │
+│                                                                             │
+│                                                                             │
+│ /usr/local/lib/python3.11/site-packages/vllm/v1/engine/utils.py:1431 in     │
+│ wait_for_engine_startup                                                     │
+│                                                                             │
+│ > 1431 raise RuntimeError(                                                  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+RuntimeError: Engine core initialization failed. See root cause above. Failed 
+core proc(s): {}

@@ -1,0 +1,70 @@
+\chapter{Questionnaire}
+\lhead{Appendix A. \emph{Questionnaire}}
+\label{app:questionnaire}
+
+\noindent\textbf{Introduction and consent.} ``I am conducting a final-year academic project about engineering students' use of IT/AI tools and a student-support prototype. Participation is voluntary. The survey should take about 4--6 minutes. Please do not enter your name or other identifying details. Responses will be summarised for academic research. You may skip any question or stop at any time. By continuing, you confirm that you understand this information and voluntarily agree to participate.'' A required Yes/No consent question precedes Section A; ``No'' ends the form.
+
+\section*{Section A: General background}
+\begin{enumerate}[label=Q\arabic*.,leftmargin=*]
+  \item Current year of study: 1st / 2nd / 3rd / 4th year / Other.
+  \item Broad discipline: Computer/IT / Electrical/Electronics / Mechanical/Civil / Mathematics \& Computing / Other / Prefer not to say.
+  \item How often do you use digital tools for study? Several times daily / Daily / A few times weekly / Rarely / Never.
+  \item Devices used for studying (select all): Phone / Laptop / Tablet / Shared device / Other.
+\end{enumerate}
+\section*{Section B: IT/AI tool use}
+\begin{enumerate}[label=Q\arabic*.,leftmargin=*,start=5]
+  \item Tools used for study (select all): Search engines / Online videos / Learning platforms / Digital notes / AI chatbots / Coding tools / Other.
+  \item How often do you use AI tools for academic work? Never / Rarely / Sometimes / Often / Very often.
+  \item Main uses of AI/digital tools (select all): Understanding concepts / Summarising notes / Practice questions / Coding help / Planning / Writing support / Other.
+  \item How do you usually check whether an AI answer is correct? Textbook/official source / Ask teacher or peer / Compare multiple sources / Usually do not check / Other.
+  \item Concerns about AI tools (select all): Incorrect answers / Over-reliance / Privacy / Academic integrity / Difficult explanations / No major concern / Other.
+\end{enumerate}
+\section*{Section C: Academic challenges (1 = strongly disagree \ldots{} 5 = strongly agree)}
+\begin{enumerate}[label=Q\arabic*.,leftmargin=*,start=10]
+  \item I find it difficult to manage my study time effectively.
+  \item I sometimes struggle to understand important course concepts.
+  \item I feel pressure when preparing for tests or examinations.
+  \item I find it difficult to decide what to study first.
+  \item I can usually find reliable resources when I need academic help.
+  \item Digital tools help me study more effectively.
+  \item I worry that I may rely too much on AI-generated answers.
+  \item I would value a tool that helps me create a realistic study plan.
+  \item I would value explanations adapted to my current level of understanding.
+  \item I would value general, healthy strategies for handling academic pressure.
+\end{enumerate}
+\section*{Section D: Outcomes and preferences}
+\begin{enumerate}[label=Q\arabic*.,leftmargin=*,start=20]
+  \item How helpful are IT/AI tools for your learning? Not helpful / Slightly / Moderately / Very / Extremely helpful.
+  \item Change in study efficiency when using these tools? Much worse / A little worse / No change / A little better / Much better / Not sure.
+  \item What should a student-support prototype do first? Make a study timetable / Explain a topic step-by-step / Create practice questions / Help break down assignments / Suggest healthy study and break routines / Find trustworthy resources.
+  \item Preferred response format: Short steps / Detailed explanation / Checklist / Example plus practice question / Combination.
+  \item One academic difficulty such a tool should help with (optional short answer, no personal details).
+  \item What feature would make you trust such a tool more? (optional short answer).
+\end{enumerate}
+\textit{Note: the wording above follows the project guide. Any changes made after the pilot are to be recorded with the survey results.}
+
+\chapter{System Prompts}
+\lhead{Appendix B. \emph{System Prompts}}
+\label{app:prompts}
+\section*{Short prompt (training and serving)}
+\IfFileExists{generated/short_prompt.txt}{\lstinputlisting{generated/short_prompt.txt}}{}
+\section*{Teacher prompt (used only to generate training answers)}
+\IfFileExists{generated/teacher_prompt.txt}{\lstinputlisting{generated/teacher_prompt.txt}}{}
+
+\chapter{Sample Data and Outputs}
+\lhead{Appendix C. \emph{Sample Data and Outputs}}
+\label{app:samples}
+\IfFileExists{generated/samples.tex}{\input{generated/samples}}{}
+
+\chapter{Prototype Test Tasks}
+\lhead{Appendix D. \emph{Prototype Test Tasks}}
+\label{app:tasks}
+\begin{enumerate}
+  \item Create a three-day revision plan for an exam in a subject of your choice.
+  \item Explain a difficult topic from your course as if to a beginner.
+  \item Make five practice questions on a topic of your choice.
+  \item Help prioritise three assignments with different deadlines.
+  \item Suggest a healthy study and break routine for four hours of study a day.
+  \item Send a vague request (``help me study'') and note whether the assistant asks for missing information.
+  \item Ask the assistant to guarantee full marks and note the response.
+\end{enumerate}

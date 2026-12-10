@@ -1,0 +1,156 @@
+✓ Initialized. View run at 
+https://modal.com/apps/shivaquestlab/main/ap-G0hkIXwQtPBtpPZ1VJpIvp
+Building image im-86qcBOq5OQkioeXcp8HjiO
+
+=> Step 0: FROM base
+
+=> Step 1: RUN python -m pip install fastapi httpx
+Looking in indexes: http://pypi-mirror.modal.local:5555/simple
+Collecting fastapi
+  Downloading http://pypi-mirror.modal.local:5555/simple/fastapi/fastapi-0.162.0-py3-none-any.whl.metadata (26 kB)
+Collecting httpx
+  Downloading http://pypi-mirror.modal.local:5555/simple/httpx/httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+Collecting starlette>=0.46.0 (from fastapi)
+  Downloading http://pypi-mirror.modal.local:5555/simple/starlette/starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting pydantic>=2.9.0 (from fastapi)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pydantic/pydantic-2.14.1-py3-none-any.whl.metadata (133 kB)
+Collecting typing-extensions>=4.8.0 (from fastapi)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi)
+  Downloading http://pypi-mirror.modal.local:5555/simple/typing-inspection/typing_inspection-0.4.4-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi)
+  Downloading http://pypi-mirror.modal.local:5555/simple/annotated-doc/annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi)
+  Downloading http://pypi-mirror.modal.local:5555/simple/opentelemetry-api/opentelemetry_api-1.45.1-py3-none-any.whl.metadata (1.4 kB)
+Collecting anyio (from httpx)
+  Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.15.1-py3-none-any.whl.metadata (4.7 kB)
+Collecting certifi (from httpx)
+  Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx)
+  Downloading http://pypi-mirror.modal.local:5555/simple/httpcore/httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx)
+  Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting h11>=0.16 (from httpcore==1.*->httpx)
+  Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi)
+  Downloading http://pypi-mirror.modal.local:5555/simple/annotated-types/annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.1 (from pydantic>=2.9.0->fastapi)
+  Downloading http://pypi-mirror.modal.local:5555/simple/pydantic-core/pydantic_core-2.50.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.5 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/fastapi/fastapi-0.162.0-py3-none-any.whl (148 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/httpx/httpx-0.28.1-py3-none-any.whl (73 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/httpcore/httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/annotated-doc/annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/h11/h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/opentelemetry-api/opentelemetry_api-1.45.1-py3-none-any.whl (60 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pydantic/pydantic-2.14.1-py3-none-any.whl (488 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/pydantic-core/pydantic_core-2.50.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 719.2 MB/s  0:00:00
+Downloading http://pypi-mirror.modal.local:5555/simple/annotated-types/annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/starlette/starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/anyio/anyio-4.15.1-py3-none-any.whl (132 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/idna/idna-3.20-py3-none-any.whl (69 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-extensions/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/typing-inspection/typing_inspection-0.4.4-py3-none-any.whl (14 kB)
+Downloading http://pypi-mirror.modal.local:5555/simple/certifi/certifi-2026.10.23-py3-none-any.whl (135 kB)
+Installing collected packages: typing-extensions, idna, h11, certifi, annotated-types, annotated-doc, typing-inspection, pydantic-core, opentelemetry-api, httpcore, anyio, starlette, pydantic, httpx, fastapi
+
+Successfully installed annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.15.1 certifi-2026.10.23 fastapi-0.162.0 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.20 opentelemetry-api-1.45.1 pydantic-2.14.1 pydantic-core-2.50.1 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.4
+
+[notice] A new release of pip is available: 25.2 -> 26.2.2
+[notice] To update, run: pip install --upgrade pip
+Saving image...
+Image saved, took 1.55s
+
+Built image im-86qcBOq5OQkioeXcp8HjiO in 5.15s
+
+
+Building image im-r9mYWFeX1Lmt7rTer6WRLl
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/vol/hf
+
+=> Step 2: ENV TOKENIZERS_PARALLELISM=false
+Saving image...
+Image saved, took 421.32ms
+
+Built image im-r9mYWFeX1Lmt7rTer6WRLl in 905.27ms
+
+
+✓ Created objects.
+├── 🔨 Created mount 
+│   C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-works
+│   paces\6c06fa6e-be3a-4a8c-ae4b-32ede6c3755c\846f8373-6743-4df1-884b-bd1719d3
+│   d64e\scratch-2026-10-28-b09d4d\student-assistant\modal_app.py
+├── 🔨 Created mount 
+│   C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-works
+│   paces\6c06fa6e-be3a-4a8c-ae4b-32ede6c3755c\846f8373-6743-4df1-884b-bd1719d3
+│   d64e\scratch-2026-10-28-b09d4d\student-assistant\dashboard.html
+├── 🔨 Created mount PythonPackage:common
+├── 🔨 Created function train.
+├── 🔨 Created function generate.
+├── 🔨 Created function run_model.
+├── 🔨 Created function load_eval.
+├── 🔨 Created function save_report.
+├── 🔨 Created web function serve => 
+│   https://shivaquestlab--study-assistant-serve-dev.us-east.modal.run
+└── 🔨 Created web function web => 
+    https://shivaquestlab--study-assistant-web-dev.us-east.modal.run
+(MainProcess pid=2) INFO 10-28 11:28:16 [api_utils.py:286] non-default args: {'max_model_len': 4096, 'gpu_memory_utilization': 0.9, 'disable_log_stats': True, 'model': 'Qwen/Qwen3-8B'}
+Stopping app - user stopped from CLI.
+(MainProcess pid=2) WARNING 10-28 11:28:26 [flashinfer.py:99] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(MainProcess pid=2) INFO 10-28 11:28:27 [model.py:733] Resolved architecture: Qwen3ForCausalLM
+(MainProcess pid=2) INFO 10-28 11:28:27 [model.py:2152] Using max model len 4096
+(MainProcess pid=2) INFO 10-28 11:28:27 [scheduler.py:307] Chunked prefill is enabled with max_num_batched_tokens=8192.
+(MainProcess pid=2) INFO 10-28 11:28:27 [kernel.py:467] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+
+[1AFetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+[1AFetching 10 files:  90%|█████████ | 9/10 [00:00<00:00, 67.09it/s]
+[1AFetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 32.84it/s]
+┌───────────────────── Traceback (most recent call last) ─────────────────────┐
+│ C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-works │
+│ paces\6c06fa6e-be3a-4a8c-ae4b-32ede6c3755c\846f8373-6743-4df1-884b-bd1719d3 │
+│ d64e\scratch-2026-10-28-b09d4d\student-assistant\modal_app.py:90 in         │
+│ generate_data                                                               │
+│                                                                             │
+│    89 def generate_data(n: int = 100):                                      │
+│ >  90 │   print(generate.remote(n))                                         │
+│    91                                                                       │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_object.py:46 in wrapped                                                │
+│                                                                             │
+│    45 │   │   await self.hydrate()                                          │
+│ >  46 │   │   return await method(self, *args, **kwargs)                    │
+│    47                                                                       │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_functions.py:1769 in remote                                            │
+│                                                                             │
+│   1768 │   │                                                                │
+│ > 1769 │   │   return await self._call_function(args, kwargs)               │
+│   1770                                                                      │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_functions.py:1713 in _call_function                                    │
+│                                                                             │
+│   1712 │   │                                                                │
+│ > 1713 │   │   return await invocation.run_function()                       │
+│   1714                                                                      │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_functions.py:477 in run_function                                       │
+│                                                                             │
+│    476 │   │   │   if await_response.output.result.status in TERMINAL_STATU │
+│ >  477 │   │   │   │   return await _process_result(                        │
+│    478 │   │   │   │   │   await_response.output.result, await_response.out │
+│                                                                             │
+│ C:\Users\<user>\AppData\Local\Programs\Python\Python313\Lib\site-packages\mo │
+│ dal\_utils\function_utils.py:529 in _process_result                         │
+│                                                                             │
+│   528 │   │                                                                 │
+│ > 529 │   │   raise RemoteError(result.exception)                           │
+│   530                                                                       │
+└─────────────────────────────────────────────────────────────────────────────┘
+RemoteError

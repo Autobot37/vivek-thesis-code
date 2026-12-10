@@ -1,0 +1,23 @@
+\chapter{Introduction}
+\lhead{Chapter 1. \emph{Introduction}}
+\label{ch:intro}
+
+\section{Background}
+Engineering students face a heavy academic workload, difficulty understanding abstract concepts, time-management problems and exam pressure. Digital tools, from search engines and video lectures to AI chatbots, are now part of how many students study, but their usefulness, limits and effect on study habits are not well understood for this group. A systematic review of artificial-intelligence applications in higher education found that most published work comes from computer science rather than education, and that it rarely reflects critically on the risks and pedagogical grounding of these systems~\citep{zawacki2019systematic}. Large language models such as ChatGPT have since made AI assistance available to every student, creating new opportunities for personalised explanation alongside concerns about accuracy, bias and over-reliance~\citep{kasneci2023chatgpt}. Recent field evidence also shows that unrestricted access to a general chatbot can improve practice performance while harming learning, whereas a version with teaching-oriented guardrails largely avoids that harm~\citep{bastani2025generative}.
+
+\section{Problem statement}
+Students must decide which digital tools to use and how far to trust them, while general-purpose chatbots give unstructured answers that may be incorrect and do not ask for the student's available time or preferred explanation style. This project designs a study of how engineering students use IT and AI tools and builds a small prototype that gives structured, safety-aware study support.
+
+\section{Aim and scope}
+The aim is to design an instrument for investigating engineering students' use and perceived usefulness of IT/AI tools and their academic challenges, and to build and evaluate an AI-assisted support prototype. The prototype supports study planning, concept explanation, exam preparation and general study-habit suggestions. It does \emph{not} guarantee marks, diagnose mental-health conditions, or replace teachers or counsellors.
+
+\section{Contributions}
+\begin{enumerate}
+  \item A voluntary, anonymous questionnaire on tool use and academic challenges, with consent, privacy safeguards and an analysis plan (Chapters~\ref{ch:method} and~\ref{ch:survey}, Appendix~\ref{app:questionnaire}).
+  \item A study-support assistant built on an open-weight model adapted with a small LoRA adapter trained on model-generated data, with a documented and reproducible pipeline (Chapter~\ref{ch:prototype}).
+  \item An evaluation of the prototype using rule-based checks on held-out prompts, and a task-based usability protocol for volunteers (Chapter~\ref{ch:eval}, Appendix~\ref{app:tasks}).
+  \item Deployment of the prototype on a single cloud GPU with a web dashboard and chat interface.
+\end{enumerate}
+
+\section{Report structure}
+Chapter~\ref{ch:lit} reviews related work, Chapter~\ref{ch:aims} states the research gap and questions, Chapter~\ref{ch:method} describes the methodology, Chapter~\ref{ch:survey} presents the survey instrument and its analysis plan, Chapters~\ref{ch:prototype} and~\ref{ch:eval} describe and evaluate the prototype, Chapter~\ref{ch:disc} discusses the results, limitations and ethics, and Chapter~\ref{ch:concl} concludes.

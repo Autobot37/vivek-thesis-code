@@ -1,0 +1,23 @@
+# secrets
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.lof
+*.lot
+*.toc
+*.out
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+thesis/*.log
+slides/*.log
+.claude/

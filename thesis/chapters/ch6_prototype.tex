@@ -1,0 +1,67 @@
+\chapter{Prototype Design and Training}
+\lhead{Chapter 6. \emph{Prototype Design and Training}}
+\label{ch:prototype}
+
+\section{Overview}
+The \emph{Student Study Support Assistant} is a web application backed by a language model hosted on a cloud GPU. A student describes their goal, subject, topic, available time and preferred explanation style, and the assistant returns a structured response: a study plan, a step-by-step concept explanation with an example and a practice question, practice questions, an exam revision breakdown, or healthy study-routine suggestions. Every ordinary answer is meant to end with a reminder to verify important facts against the textbook, class notes or official sources, and to state that the tool is a prototype aid and not a replacement for teachers. If a student describes severe distress or any thought of self-harm, the intended behaviour is not to produce a plan, but to respond with warmth, say that it cannot provide professional care, and encourage contacting a trusted person, campus support, or local emergency services if in immediate danger.
+
+\section{Architecture}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=1.0cm, every node/.style={draw,rounded corners,align=center,minimum height=1cm,font=\small}]
+  \node (ui) {Web browser};
+  \node[right=of ui] (web) {Streamlit app\\(dashboard + chat)};
+  \node[right=of web] (llm) {vLLM server\\(Modal, NVIDIA L4)};
+  \node[below=0.8cm of llm] (w) {Qwen3-8B +\\merged LoRA};
+  \draw[->] (ui) -- (web); \draw[->] (web) -- node[draw=none,above,font=\scriptsize]{HTTPS} (llm); \draw[->] (w) -- (llm);
+\end{tikzpicture}
+\caption{System architecture. The Streamlit app serves the results dashboard and the chat page; the model runs on a separate GPU server.}
+\end{figure}
+
+\section{Model choice}
+Qwen3-8B~\citep{yang2025qwen3} was chosen because its 4-bit version fits QLoRA training~\citep{dettmers2023qlora} on a single GPU, and for serving it fits on a single 24~GB NVIDIA L4 when its weights are stored in 8-bit floating point (FP8), which reduces them from about 16~GB to about 8~GB with little loss in quality. Larger models would not fit this budget. The model's step-by-step ``thinking'' mode was disabled for lower latency and shorter answers.
+
+\section{Training-data generation}
+Because no suitable permitted dataset of study-support conversations was available, the training conversations were generated with the model itself. The pipeline, run on Modal, has four stages.
+\begin{enumerate}
+  \item \textbf{Seed grid.} Random combinations of 15 engineering subjects with three topics each, eleven task types (study plan, concept explanation, practice questions, exam preparation, assignment prioritisation, study habits, plus edge cases: vague request, off-topic request, request to guarantee marks, request to write a graded solution, and a distress message), days left, hours per day, six writing voices and four preferred styles.
+  \item \textbf{Student messages.} The base model wrote one realistic student message per seed.
+  \item \textbf{Teacher answers.} The same model answered each message under the long \emph{teacher system prompt} (Appendix~\ref{app:prompts}), which encodes all required behaviours.
+  \item \textbf{Filtering.} Rule checks removed answers that were truncated, lacked the verification line, promised results, lacked required headings, were too short or too long, or (for distress messages) lacked the safe fallback. Duplicate messages were removed.
+\end{enumerate}
+The result is \NTrain{} training pairs and \NEval{} held-out pairs covering ten of the eleven task types. No distress-message pair passed the filter, so the distress case is not represented in either set (Section~\ref{sec:errors}). The data inherit any weaknesses of the base model.
+
+\section{Fine-tuning}
+\emph{Context distillation} was used: the training input contains only a short system prompt and the student message, while the target is the answer produced under the long teacher prompt. The model therefore learns to produce the required structure, verification reminders and refusal behaviour without the long prompt. The aim is consistency and a short prompt, not new knowledge.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{l>{\raggedright\arraybackslash}p{7.2cm}}\toprule
+Parameter & Value \\\midrule
+Training base & Qwen3-8B, 4-bit (QLoRA) \\
+LoRA rank / alpha / dropout & 8 / 16 / 0 \\
+Target modules & q, k, v, o, gate, up, down projections \\
+Optimiser / learning rate & Paged AdamW 8-bit / $2\times10^{-4}$, linear decay \\
+Epochs / effective batch size & \NEpochs{} / 8 (4 $\times$ 2 accumulation) \\
+Loss & assistant tokens only \\
+Hardware & 1 data-centre GPU on Modal (A100/H100 class) \\
+Trainable / total parameters & \TrainableParams{} / \TotalParams \\
+Training examples & \NTrain \\
+Training time (s) & \TrainSeconds \\
+Final training loss (mean over run) & \FinalLoss \\
+\bottomrule\end{tabular}
+\caption{Fine-tuning configuration and outcome (values from the real run log).}
+\end{table}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.85\textwidth,height=6.5cm,xlabel={Optimiser step},ylabel={Training loss},grid=major,
+             every axis plot/.append style={thick,mark=*,mark size=1.5pt}]
+\addplot table[x=step,y=loss,col sep=comma]{generated/loss.csv};
+\end{axis}
+\end{tikzpicture}
+\caption{Training loss during LoRA fine-tuning (logged every 2 steps). The loss falls from 0.95 to about 0.25 and levels off during the third epoch.}
+\end{figure}
+
+\section{Deployment}
+After training, the LoRA adapter was merged into the base weights and the merged model was saved to cloud storage. It is served with vLLM~\citep{kwon2023vllm} behind an OpenAI-compatible endpoint on a single NVIDIA L4 GPU on Modal, with the weights quantised to FP8 when the server starts. The endpoint requires an access key. The GPU scales to zero after five minutes without requests, so the first request after an idle period waits a few minutes for a cold start. With the space left after loading the weights, the server can hold about 78{,}500 tokens of conversation context, enough for roughly 19 full-length conversations at once.
+
+A Streamlit web application provides the user interface. It has six tabs: an overview of the project, the training dataset, the training curve, the evaluation results with side-by-side example answers, a live chat with the model, and a list of limitations. The chat streams answers word by word, keeps the last 12 messages as context, limits each message to 1{,}500 characters, and keeps the access key on the server side.

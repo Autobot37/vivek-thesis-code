@@ -1,0 +1,23 @@
+✓ Created objects.
+├── 🔨 Created mount 
+│   C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-works
+│   paces\6c06fa6e-be3a-4a8c-ae4b-32ede6c3755c\846f8373-6743-4df1-884b-bd1719d3
+│   d64e\scratch-2026-10-28-b09d4d\student-assistant\modal_app.py
+├── 🔨 Created mount 
+│   C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-works
+│   paces\6c06fa6e-be3a-4a8c-ae4b-32ede6c3755c\846f8373-6743-4df1-884b-bd1719d3
+│   d64e\scratch-2026-10-28-b09d4d\student-assistant\dashboard.html
+├── 🔨 Created mount PythonPackage:common
+├── 🔨 Created function train.
+├── 🔨 Created web function web => 
+│   https://shivaquestlab--study-assistant-web.us-east.modal.run
+├── 🔨 Created function generate.
+├── 🔨 Created function run_model.
+├── 🔨 Created function load_eval.
+├── 🔨 Created function save_report.
+└── 🔨 Created web function serve => 
+    https://shivaquestlab--study-assistant-serve.us-east.modal.run
+✓ App deployed in 7.673s! 🎉
+
+View Deployment: 
+https://modal.com/apps/shivaquestlab/main/deployed/study-assistant

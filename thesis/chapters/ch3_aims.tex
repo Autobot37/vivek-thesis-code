@@ -1,0 +1,23 @@
+\chapter{Research Gap, Objectives and Questions}
+\lhead{Chapter 3. \emph{Research Gap and Questions}}
+\label{ch:aims}
+
+\section{Research gap}
+The reviewed work shows that tutoring support can improve learning~\citep{kulik2016effectiveness}, that good time management is linked to achievement and lower stress~\citep{broadbent2015self,misra2000college}, and that general-purpose chatbots carry risks of hallucination, over-reliance and academic-integrity problems~\citep{ji2023hallucination,kasneci2023chatgpt,cotton2024chatting}, which guarded, hint-based designs can reduce~\citep{bastani2025generative}. Research on AI in higher education has also been criticised for weak pedagogical grounding and little reflection on risks~\citep{zawacki2019systematic}. Within the papers reviewed here, we did not find a documented, low-cost and reproducible example of an open-weight model adapted specifically to give structured, safety-aware study support to engineering students, with its training data, behaviour rules and limitations reported openly. This project addresses that narrower gap; it does not claim that no such work exists more widely.
+
+\section{Objectives}
+\begin{itemize}
+  \item Design an anonymous questionnaire to measure which IT/AI tools engineering students use and how often.
+  \item Use the questionnaire to capture reported challenges in study planning, concepts, exams, workload and stress, and the perceived usefulness of digital tools.
+  \item Build a browser-based prototype that generates practical study plans and learning guidance from a student's stated needs.
+  \item Evaluate whether fine-tuning lets the prototype follow its behaviour rules from a short prompt, and prepare a usability protocol for volunteers.
+\end{itemize}
+
+\section{Research questions}
+\begin{description}
+  \item[RQ1] Which IT and AI tools are engineering students using, and for what purposes?
+  \item[RQ2] What academic challenges do students report most often?
+  \item[RQ3] How do students perceive the benefits and drawbacks of IT/AI tools for learning?
+  \item[RQ4] Can a small open model be adapted to give structured, safety-aware study support from a short prompt, and is it perceived as useful, clear and easy to use?
+\end{description}
+RQ1--RQ3 are addressed by the questionnaire (Chapter~\ref{ch:survey}). RQ4 is addressed by the automated evaluation and the usability protocol (Chapter~\ref{ch:eval}).

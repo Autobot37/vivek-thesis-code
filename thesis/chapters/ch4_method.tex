@@ -1,0 +1,24 @@
+\chapter{Methodology}
+\lhead{Chapter 4. \emph{Methodology}}
+\label{ch:method}
+
+\section{Study design}
+The project has two parts: a descriptive, cross-sectional questionnaire for RQ1--RQ3, and the development and evaluation of a prototype for RQ4. Survey findings and prototype performance are kept separate.
+
+\section{Participants and sampling}
+The questionnaire targets engineering students, preferably from more than one year or semester, recruited by convenience sampling through classmates and student groups, with a target of 50--100 responses. Convenience sampling does not represent all engineering students, so results will be reported as descriptive only.
+
+\section{Questionnaire and consent}
+The questionnaire (Appendix~\ref{app:questionnaire}) has four sections: background (Q1--4), IT/AI tool use (Q5--9), academic challenges on a five-point Likert scale (Q10--19) and outcomes and preferences (Q20--25). It opens with a mandatory Yes/No consent question and ends the form on ``No''. It collects no names, roll numbers, phone numbers or email addresses, and every question may be skipped. The form is to be piloted with two or three students and approved by the supervisor before it is distributed.
+
+\section{Data collection and analysis}
+Responses are collected with an online form. Analysis uses counts and percentages for multiple-choice items, response distributions with mean and median for Likert items, and bar charts. Group comparisons (for example frequent versus infrequent AI users) are exploratory only and are made only when group sizes are adequate. No causal claims are made.
+
+\section{Prototype development method}
+The prototype uses an existing open-weight language model rather than training from scratch. The development stages were: (1) design of a detailed teacher system prompt encoding the required behaviours; (2) training-data generation; (3) parameter-efficient fine-tuning; (4) rule-based evaluation on held-out prompts; and (5) deployment as a web application. Details are in Chapter~\ref{ch:prototype}.
+
+\section{Prototype evaluation method}
+Two complementary evaluations are used. First, automated rule checks on held-out prompts compare three configurations of the model. Second, a usability protocol asks volunteers to complete defined tasks (Appendix~\ref{app:tasks}), such as creating a three-day revision plan, explaining a hard topic to a beginner, making five practice questions and prioritising three assignments, and to rate six statements (Chapter~\ref{ch:eval}) from 1 (strongly disagree) to 5 (strongly agree). Errors, irrelevant answers and failures to ask for missing information are logged.
+
+\section{Ethical considerations}
+Participation in the questionnaire and the usability test is voluntary and anonymous. Raw responses are to be stored securely, and survey responses are not given to any AI service. API keys and credentials are kept in secret stores and environment variables, not in public code.

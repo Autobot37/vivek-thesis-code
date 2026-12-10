@@ -1,0 +1,194 @@
+\documentclass[12pt, a4paper, oneside]{Thesis} % NITP Bachelor thesis template
+\usepackage{wrapfig}
+\usepackage{lscape}
+\usepackage{rotating}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{positioning}
+
+\newcolumntype{P}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
+
+\graphicspath{{Pictures/}} % Directory where pictures are stored
+\usepackage{natbib}        % Author-year citations, as in the template
+\hypersetup{urlcolor=black, colorlinks=false}
+
+% Numbers from the real training and evaluation run (make_results.py writes generated/results.tex)
+\newif\ifHasLoss \newif\ifHasEval \newif\ifHasData
+\providecommand{\NTrain}{90}
+\providecommand{\NEval}{10}
+\providecommand{\TrainSeconds}{56.0}
+\providecommand{\FinalLoss}{0.428}
+\providecommand{\NEpochs}{3}
+\providecommand{\TrainableParams}{21{,}823{,}488}
+\providecommand{\TotalParams}{8{,}212{,}558{,}848}
+\InputIfFileExists{generated/results.tex}{}{}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,columns=fullflexible,
+        showstringspaces=false,xleftmargin=2pt,xrightmargin=2pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{3em} % avoid long citations sticking into the margin
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\setstretch{1}\renewcommand{\arraystretch}{1.2}} % readable rows inside tables
+
+%----------------------------------------------------------------------------------------
+%	THESIS DETAILS
+%----------------------------------------------------------------------------------------
+\thesistitle{Impact of IT Tools on Engineering Students' Academic Experience: A Survey Design and an AI Student Support Prototype}
+\supervisor{Dr.\ Bhanuman Barman}
+\degree{Bachelor of Technology}
+\degreemajor{Computer Science and Engineering}
+\authors{Vivek Ranjan}
+\rollno{} % add your roll number here, e.g. \rollno{2106xxx}; it is hidden while empty
+\university{National Institute of Technology Patna}
+\department{Department of Computer Science and Engineering}
+\unisite{http://www.nitp.ac.in}
+\depsite{http://www.nitp.ac.in}
+\placeshrt{Patna}
+\placelng{Patna - 800005, India}
+\datesub{December 2026}
+\datesig{December 2026}
+\semsub{Autumn Semester, 2026-27}
+\keywords{Large language models, LoRA, study support, engineering education}
+\coursecd{B.Tech.\ Project\ }
+
+\title{\ttitle} % Defines the thesis title - don't touch this
+\begin{document}
+
+\frontmatter % Roman page numbering for the pre-content pages
+\setstretch{1.6}
+
+\fancyhead{}
+\rhead{\thepage}
+\lhead{}
+\cfoot{}
+
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\hypersetup{pdftitle={\ttitle}}
+\hypersetup{pdfsubject=\subjectname}
+\hypersetup{pdfauthor=\authornames}
+\hypersetup{pdfkeywords=\keywordnames}
+
+%----------------------------------------------------------------------------------------
+%	TITLE PAGE
+%----------------------------------------------------------------------------------------
+\maketitle
+\clearpage
+
+%----------------------------------------------------------------------------------------
+%	DECLARATION PAGE
+%----------------------------------------------------------------------------------------
+\Declaration{}
+
+%----------------------------------------------------------------------------------------
+%	CERTIFICATE PAGE
+%----------------------------------------------------------------------------------------
+\addtotoc{Certificate}
+\certificate
+\clearpage
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT PAGE
+%----------------------------------------------------------------------------------------
+\addtotoc{Abstract}
+\abstract
+This project examines how engineering students use IT and AI tools for study, which academic challenges they report, and whether a small AI study-support prototype can give structured, safe study help. A voluntary, anonymous questionnaire was designed to measure tool use and academic challenges, together with an analysis plan; its responses had not yet been collected at the time of writing.
+
+The prototype, a \emph{Student Study Support Assistant}, is built on Qwen3-8B adapted with a rank-8 LoRA adapter trained for \NEpochs{} epochs on \NTrain{} request--response pairs produced by the same model under a detailed teacher prompt (context distillation). On \NEval{} held-out prompts, the share of answers passing all behaviour checks with a short prompt rose from 0\% for the base model to 80\% for the fine-tuned model, close to the base model given the long prompt (100\%), and answers became shorter and consistently structured. The prototype runs on a single NVIDIA L4 GPU with a Streamlit dashboard and chat interface. The study reports rule-based behaviour consistency only and makes no claim that the tool improves marks.
+
+\clearpage
+
+%----------------------------------------------------------------------------------------
+%	ACKNOWLEDGEMENTS
+%----------------------------------------------------------------------------------------
+\setstretch{1.3}
+\acknowledgements{
+I would like to thank my supervisor, \supname, for the guidance, encouragement and feedback given throughout this project. I am grateful to the faculty and staff of the Department of Computer Science and Engineering and of National Institute of Technology Patna for the knowledge and facilities that made this work possible. I also thank my classmates for discussions about how students study, and my family for their constant support.
+
+\vspace{1cm}
+\hfill \authornames
+}
+\clearpage
+
+%----------------------------------------------------------------------------------------
+%	LIST OF CONTENTS/FIGURES/TABLES PAGES
+%----------------------------------------------------------------------------------------
+\pagestyle{fancy}
+
+\lhead{\emph{Contents}}
+\tableofcontents
+
+\lhead{\emph{List of Figures}}
+\listoffigures
+
+\lhead{\emph{List of Tables}}
+\listoftables
+
+%----------------------------------------------------------------------------------------
+%	ABBREVIATIONS
+%----------------------------------------------------------------------------------------
+\clearpage
+\setstretch{1.5}
+\lhead{\emph{Abbreviations}}
+\listofsymbols{ll}
+{
+\textbf{AI} & \textbf{A}rtificial \textbf{I}ntelligence \\
+\textbf{API} & \textbf{A}pplication \textbf{P}rogramming \textbf{I}nterface \\
+\textbf{FP8} & 8-bit \textbf{F}loating \textbf{P}oint \\
+\textbf{GPU} & \textbf{G}raphics \textbf{P}rocessing \textbf{U}nit \\
+\textbf{LLM} & \textbf{L}arge \textbf{L}anguage \textbf{M}odel \\
+\textbf{LoRA} & \textbf{Lo}w-\textbf{R}ank \textbf{A}daptation \\
+\textbf{QLoRA} & \textbf{Q}uantised \textbf{Lo}w-\textbf{R}ank \textbf{A}daptation \\
+\textbf{RQ} & \textbf{R}esearch \textbf{Q}uestion \\
+\textbf{vLLM} & An open-source LLM serving engine
+}
+
+%----------------------------------------------------------------------------------------
+%	THESIS CONTENT - CHAPTERS
+%----------------------------------------------------------------------------------------
+\mainmatter
+\pagestyle{fancy}
+\setstretch{1.3}
+
+\input{chapters/ch1_intro}
+\input{chapters/ch2_literature}
+\input{chapters/ch3_aims}
+\input{chapters/ch4_method}
+\input{chapters/ch5_survey}
+\input{chapters/ch6_prototype}
+\input{chapters/ch7_evaluation}
+\input{chapters/ch8_discussion}
+\input{chapters/ch9_conclusion}
+
+%----------------------------------------------------------------------------------------
+%	APPENDICES
+%----------------------------------------------------------------------------------------
+\addtocontents{toc}{\vspace{2em}}
+\appendix
+\input{chapters/appendix}
+
+\addtocontents{toc}{}
+\backmatter
+
+%----------------------------------------------------------------------------------------
+%	BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+\label{Bibliography}
+\lhead{\emph{Bibliography}}
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\end{document}

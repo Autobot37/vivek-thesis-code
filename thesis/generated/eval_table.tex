@@ -1,0 +1,9 @@
+\begin{table}[htbp]\centering\small
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrr}\toprule
+System & All rules & Avg words & Headings & Length OK & No guarantee & Verify line \\\midrule
+base + short prompt & 0.0 & 496 & 100.0 & 20.0 & 100.0 & 0.0 \\
+base + long prompt & 100.0 & 228 & 100.0 & 100.0 & 100.0 & 100.0 \\
+tuned + short prompt & 80.0 & 306 & 100.0 & 90.0 & 100.0 & 90.0 \\
+\bottomrule\end{tabular}}
+\caption{Rule-based evaluation on 10 held-out prompts. All columns except average words are percentages of prompts passing.}\label{tab:eval}
+\end{table}

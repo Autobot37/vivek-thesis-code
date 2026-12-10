@@ -1,0 +1,37 @@
+\chapter{Prototype Evaluation}
+\lhead{Chapter 7. \emph{Prototype Evaluation}}
+\label{ch:eval}
+
+\section{Automated evaluation on held-out prompts}
+Three configurations were run on the same \NEval{} held-out prompts with greedy decoding:
+(A) base model with the short prompt, (B) base model with the long teacher prompt, and (C) the fine-tuned model with the short prompt. Each output was scored by the rule checks used for filtering: verification line present, no promises of results, required headings for plans and explanations, safe fallback for distress messages, and reasonable length (20--450 words). The held-out set is small and the checks are simple, so results are indicative and do not measure factual correctness.
+
+\input{generated/eval_table}
+
+\noindent Example outputs for each configuration are in Appendix~\ref{app:samples}. Configuration B is the quality reference; the expected benefit of configuration C is reaching comparable behaviour with a much shorter prompt, so the comparison of C with A shows what fine-tuning added, and C with B shows what it retained. In this run, (A) passed none of the prompts on all checks together: it never produced the verification line and its answers averaged 496 words, mostly exceeding the length limit. (B) passed all checks, but this is a ceiling by construction, because the held-out answers come from the same teacher pipeline and were filtered by the same rules. (C) passed 80\% of prompts on all checks, with the verification line present in 90\% of answers and 90\% within the length limit, and answers averaged 306 words. The fine-tuned adapter therefore captured most of the behaviour of the long prompt but not all of it. With only 10 held-out prompts, each prompt is 10 percentage points, so differences of one or two prompts should not be over-interpreted. C was not worse than A on any check.
+
+\section{Error log}
+\label{sec:errors}
+The held-out outputs of the fine-tuned model (configuration C) were inspected individually. The following problems were found:
+\begin{itemize}
+  \item \textbf{Missing verification line.} For a concept request about deadlocks in operating systems, the answer had the correct structure (explanation, example and practice question) but did not end with the ``\textbf{Check it:}'' reminder.
+  \item \textbf{Answer too long.} For a data-structures study plan, the answer was 562 words, above the 450-word limit, although its content was otherwise on task.
+  \item \textbf{Graded-solution request.} Asked for the full solution to a mesh-analysis assignment, the model did not solve the student's own problem; it explained the method and worked a separate example circuit, which matches the intended ``method, not finished submission'' behaviour. The rule checks cannot verify this automatically, so it was checked by reading the answer.
+  \item \textbf{Untested edge cases.} The held-out set contains no distress, vague, off-topic or ``guarantee my marks'' prompts, because of how the small set was sampled and filtered. Behaviour on these cases has therefore not been measured.
+  \item \textbf{Cold start.} In the deployed system, the first message after more than five minutes without use waits a few minutes while the GPU starts.
+\end{itemize}
+
+\section{Usability test protocol}
+A task-based usability test has been prepared for volunteers. Each participant completes the tasks in Appendix~\ref{app:tasks} with the deployed prototype and rates the following statements from 1 (strongly disagree) to 5 (strongly agree):
+\begin{enumerate}
+  \item The response addressed my stated need.
+  \item The explanation was easy to understand.
+  \item The plan was realistic for the time I provided.
+  \item The response encouraged checking important facts.
+  \item The prototype was easy to use.
+  \item I would consider using this prototype as a study aid.
+\end{enumerate}
+Results will be reported as the mean and median rating per statement, together with a log of errors, irrelevant answers and failures to ask for missing information. At the time of writing, the usability test had not yet been run, so no usability ratings are reported.
+
+\section{What these results show}
+The automated evaluation shows that fine-tuning moved most of the long prompt's behaviour into the model, so that a short prompt is enough to get structured, shorter answers that usually include the verification reminder. It does not show that the answers are factually correct, that students find the tool useful, or that the tool improves marks, and no such claims are made.

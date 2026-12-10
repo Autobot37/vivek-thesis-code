@@ -1,0 +1,9 @@
+\chapter{Conclusion}
+\lhead{Chapter 9. \emph{Conclusion}}
+\label{ch:concl}
+
+This project set out to study how engineering students use IT and AI tools and to build a study-support prototype. For the study, an anonymous questionnaire with consent, privacy safeguards and an analysis plan was designed; its responses had not yet been collected, so no findings are claimed for RQ1--RQ3.
+
+For the prototype, an open-weight 8-billion-parameter model, Qwen3-8B, was adapted with a rank-8 LoRA adapter of \TrainableParams{} parameters, trained for \TrainSeconds~seconds on \NTrain{} pairs produced under a detailed teacher prompt. On \NEval{} held-out prompts, the share of answers passing all behaviour checks with a short prompt rose from 0\% for the base model to 80\% for the fine-tuned model, and answers became shorter and consistently structured. This answers the technical part of RQ4: a small adapter can move most of a long behaviour prompt into the model. The prototype runs on a single cloud GPU and is available through a Streamlit dashboard and chat interface.
+
+The work makes modest, testable claims. It reports rule-based behaviour consistency on a small test set; it does not claim factual correctness, perceived usefulness, or improved marks. The next steps are to run the questionnaire and the usability test, add the missing edge cases to training and evaluation, and ground the assistant's answers in approved course material.

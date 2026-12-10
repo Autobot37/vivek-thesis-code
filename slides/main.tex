@@ -1,0 +1,765 @@
+% Student Study Support Assistant -- final-year project presentation
+% Compile with:  latexmk -xelatex main.tex   (or xelatex main.tex twice)
+\documentclass[10pt,aspectratio=169]{beamer}
+
+%-------------------------------------------------------------- edit these
+\newcommand{\studentname}{Vivek Ranjan}
+\newcommand{\rollno}{} % e.g. Roll No.\ 2101XXX  (leave empty to hide)
+\newcommand{\supervisorname}{Dr.\ Bhanuman Barman}
+\newcommand{\deptname}{Department of Computer Science and Engineering}
+\newcommand{\presdate}{December 2026}
+%--------------------------------------------------------------------------
+
+\usetheme[progressbar=frametitle,numbering=fraction,block=fill,sectionpage=none]{metropolis}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\graphicspath{{Pictures/}}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% NIT Patna palette (from the logo)
+\definecolor{nitred}{HTML}{B3121B}
+\definecolor{nitorange}{HTML}{F39200}
+\definecolor{nitnavy}{HTML}{1F2A44}
+\definecolor{softbg}{HTML}{F6F3EE}
+\definecolor{cgrey}{HTML}{8A94A6}
+\definecolor{cblue}{HTML}{2457C5}
+\definecolor{cgreen}{HTML}{2E8B57}
+
+\setbeamercolor{frametitle}{bg=nitnavy,fg=white}
+\setbeamercolor{progress bar}{fg=nitorange,bg=nitorange!25}
+\setbeamercolor{title separator}{fg=nitorange}
+\setbeamercolor{alerted text}{fg=nitred}
+\setbeamercolor{block title}{bg=nitnavy!12,fg=nitnavy}
+\setbeamercolor{block body}{bg=softbg}
+\setbeamercolor{block title alerted}{bg=nitred!15,fg=nitred}
+\setbeamercolor{block title example}{bg=cgreen!15,fg=cgreen!70!black}
+\setbeamercolor{normal text}{fg=nitnavy!90!black}
+\setbeamertemplate{itemize item}{\color{nitorange}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{nitorange}--}
+
+\tikzset{
+  box/.style={draw=nitnavy!60,rounded corners=3pt,fill=white,align=center,font=\small,inner sep=5pt},
+  hot/.style={box,fill=nitorange!18,draw=nitorange},
+  cool/.style={box,fill=cblue!10,draw=cblue!70},
+  arr/.style={-{Stealth[length=2.2mm]},thick,nitnavy!70},
+}
+
+\newcommand{\stat}[3][0.23\textwidth]{\begin{minipage}[t]{#1}\centering{\Large\bfseries\color{nitred}#2}\\[2pt]{\footnotesize #3}\end{minipage}}
+\newcommand{\idea}[1]{\begin{exampleblock}{In simple words}#1\end{exampleblock}}
+
+\title{Student Study Support Assistant}
+\subtitle{Fine-tuning Qwen3-8B with QLoRA for engineering students}
+\author{\studentname\if\relax\detokenize\expandafter{\rollno}\relax\else\quad(\rollno)\fi\\[2pt]{\small Supervisor: \supervisorname}}
+\institute{\deptname\\National Institute of Technology Patna}
+\date{\presdate}
+\titlegraphic{\hfill\includegraphics[height=1.7cm]{logo.jpeg}}
+
+\begin{document}
+
+%======================================================================== 1
+\maketitle
+
+%======================================================================== 2
+\begin{frame}{Outline}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{enumerate}
+  \item Motivation and objectives
+  \item How computers understand text
+  \item How a language model works
+  \item The Qwen3-8B model
+\end{enumerate}
+\column{0.48\textwidth}
+\begin{enumerate}\setcounter{enumi}{4}
+  \item Teaching the model new behaviour (fine-tuning)
+  \item Data and training
+  \item Results
+  \item Putting it online
+  \item Limitations and conclusion
+\end{enumerate}
+\end{columns}
+\end{frame}
+
+%======================================================================== 3
+\section{Motivation}
+\begin{frame}{Motivation: IT tools and engineering students}
+\begin{itemize}
+  \item Engineering students juggle many subjects, labs, assignments and exams at once.
+  \item Digital tools (search, videos, chatbots) are now part of everyday study, but general chatbots:
+  \begin{itemize}
+    \item give long, unstructured answers;
+    \item may promise outcomes (``you will score 90\%'');
+    \item rarely remind students to check facts;
+    \item do not handle stress or ``just do my homework'' requests carefully.
+  \end{itemize}
+  \item \alert{Question:} can a free, open AI model be cheaply taught to behave like a careful, well-organised study assistant?
+\end{itemize}
+\end{frame}
+
+%======================================================================== 4
+\begin{frame}{Objectives}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{block}{What the assistant should do}
+\begin{itemize}
+  \item Make realistic study plans with breaks and revision
+  \item Explain concepts simply, with an example
+  \item Write practice questions and exam-prep plans
+  \item Suggest healthy study habits
+\end{itemize}
+\end{block}
+\column{0.5\textwidth}
+\begin{alertblock}{What it must not do}
+\begin{itemize}
+  \item Promise or predict marks
+  \item Hand over finished graded homework
+  \item Give medical or mental-health diagnoses
+  \item Forget to say ``check this with your textbook''
+\end{itemize}
+\end{alertblock}
+\end{columns}
+\vspace{6pt}
+\centering\small Goal: get all of this from a \textbf{one-line} instruction, by training the model rather than writing a long set of rules every time.
+\end{frame}
+
+%======================================================================== 5
+\section{How computers understand text}
+\begin{frame}{From text to numbers}
+\centering
+\begin{tikzpicture}[node distance=4.5mm]
+  \node[box] (t) {Your message\\\footnotesize ``Explain deadlocks''};
+  \node[hot,right=of t] (k) {Tokenizer\\\footnotesize cut into pieces};
+  \node[box,right=of k] (e) {Embedding\\\footnotesize piece $\rightarrow$ numbers};
+  \node[cool,right=of e] (n) {Neural network\\\footnotesize the ``brain''};
+  \node[box,right=of n] (p) {Next word\\\footnotesize best guess};
+  \draw[arr] (t)--(k); \draw[arr] (k)--(e); \draw[arr] (e)--(n); \draw[arr] (n)--(p);
+\end{tikzpicture}
+\vspace{10pt}
+\begin{itemize}
+  \item Computers only work with numbers, so text has to be turned into numbers first.
+  \item The text is cut into small pieces called \textbf{tokens}, and each token becomes a list of numbers.
+  \item The neural network reads these numbers and guesses the next word.
+  \item A whole answer is written by guessing one word at a time, again and again.
+\end{itemize}
+\end{frame}
+
+%======================================================================== 6
+\begin{frame}{Tokenization: cutting text into pieces}
+\begin{itemize}
+  \item Common words stay whole; rare or long words are split into smaller familiar pieces.
+  \item This way the model can read \emph{any} word, even one it has never seen.
+  \item Qwen3 knows about \textbf{152,000} different pieces (English, other languages, code, maths).
+\end{itemize}
+\vspace{4pt}
+\begin{block}{Real output of the Qwen3 tokenizer used in this project (\texttt{\_} = space)}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+Input & Pieces & \#\\
+Explain deadlocks in operating systems & \texttt{Ex|plain|\_dead|locks|\_in|\_operating|\_systems} & 7\\
+Laplace transforms are tricky! & \texttt{L|ap|lace|\_transforms|\_are|\_tricky|!} & 7\\
+I have 3 days left & \texttt{I|\_have|\_|3|\_days|\_left} & 6
+\end{tabular}
+\end{block}
+\small Notice that ``deadlocks'' becomes \emph{dead + locks}, and every digit is its own piece.
+\end{frame}
+
+%======================================================================== 7
+\begin{frame}{Embeddings: giving words a meaning}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\begin{itemize}
+  \item Every token is turned into a long list of numbers (4,096 numbers in Qwen3-8B).
+  \item Think of it as a \textbf{location on a map of meanings}.
+  \item Words used in similar ways end up close together: \emph{deadlock}, \emph{mutex} and \emph{semaphore} sit near each other, far from \emph{Laplace}.
+  \item The model learns this map by itself while reading huge amounts of text.
+\end{itemize}
+\column{0.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[->,cgrey] (0,0)--(4.2,0); \draw[->,cgrey] (0,0)--(0,3.4);
+  \foreach \x/\y/\l in {0.8/2.7/deadlock,1.3/2.3/mutex,0.6/2.0/semaphore}{\fill[cblue] (\x,\y) circle(2pt); \node[font=\scriptsize,right] at (\x,\y) {\l};}
+  \foreach \x/\y/\l in {2.9/0.9/Laplace,3.3/1.4/Fourier,2.6/0.5/integral}{\fill[nitorange] (\x,\y) circle(2pt); \node[font=\scriptsize,right] at (\x,\y) {\l};}
+  \node[font=\scriptsize,cblue,anchor=west] at (1.6,3.0) {operating systems};
+  \node[font=\scriptsize,nitorange] at (3.2,2.0) {mathematics};
+  \node[font=\scriptsize,cgrey] at (2.1,-0.35) {simplified 2-D picture};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+%======================================================================== 8
+\begin{frame}{Neural networks in one slide}
+\begin{columns}[c]
+\column{0.45\textwidth}
+\centering
+\begin{tikzpicture}[x=1.3cm,y=0.75cm]
+  \foreach \i in {1,...,3} \node[circle,draw=nitnavy,fill=white,minimum size=5mm] (a\i) at (0,-\i) {};
+  \foreach \i in {1,...,4} \node[circle,draw=cblue,fill=cblue!10,minimum size=5mm] (b\i) at (1.4,-\i+0.5) {};
+  \foreach \i in {1,...,2} \node[circle,draw=nitorange,fill=nitorange!20,minimum size=5mm] (c\i) at (2.8,-\i-0.5) {};
+  \foreach \i in {1,...,3} \foreach \j in {1,...,4} \draw[cgrey!70] (a\i)--(b\j);
+  \foreach \i in {1,...,4} \foreach \j in {1,...,2} \draw[cgrey!70] (b\i)--(c\j);
+  \node[font=\scriptsize] at (0,-4) {input}; \node[font=\scriptsize] at (1.4,-4) {hidden}; \node[font=\scriptsize] at (2.8,-4) {output};
+\end{tikzpicture}
+\column{0.52\textwidth}
+\begin{itemize}
+  \item A neural network is layers of simple units (``neurons'') connected to each other.
+  \item Each connection has a strength, called a \textbf{weight}.
+  \item \textbf{Learning} = adjusting the weights a tiny bit every time the network makes a mistake.
+  \item After millions of corrections, the network gets good at the task.
+  \item Qwen3-8B has about \textbf{8 billion} weights.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%======================================================================== 9
+\section{How a language model works}
+\begin{frame}{How a language model learns: a guessing game}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\begin{itemize}
+  \item The model is trained on one simple task: \textbf{guess the next word}.
+  \item It sees a sentence with the next word hidden, makes a guess, then sees the real word.
+  \item If the guess was wrong, its weights are nudged so it does better next time.
+  \item The \textbf{loss} is a score of how wrong the guesses are: lower is better.
+\end{itemize}
+\column{0.46\textwidth}
+\begin{block}{Example (illustrative numbers)}
+\small The process holds R1 and is waiting for \underline{\hspace{1.2cm}}
+\vspace{4pt}
+
+\begin{tabular}{@{}lr@{}}
+R2 & 71\% \\
+another & 12\% \\
+the & 9\% \\
+lunch & 0.01\% \\
+\end{tabular}
+\end{block}
+\end{columns}
+\vspace{6pt}
+\small In our project the model is only graded on \alert{the answer part}, not on the student's question.
+\end{frame}
+
+%======================================================================== 10
+\begin{frame}{The Transformer: the design behind modern AI}
+\begin{columns}[c]
+\column{0.40\textwidth}
+\centering
+\begin{tikzpicture}[node distance=3.5mm, every node/.style={font=\small}]
+  \node[box,minimum width=3.4cm] (emb) {Words as numbers};
+  \node[cool,minimum width=3.4cm,above=of emb] (att) {Attention\\\footnotesize words look at each other};
+  \node[hot,minimum width=3.4cm,above=of att] (ffn) {Feed-forward\\\footnotesize each word ``thinks''};
+  \node[box,minimum width=3.4cm,above=7mm of ffn] (head) {Guess the next word};
+  \begin{scope}[on background layer]
+    \node[draw=nitorange,dashed,rounded corners,fit=(att)(ffn),inner sep=6pt] (blk) {};
+  \end{scope}
+  \node[right=1mm of blk,font=\small,nitorange,align=left] {repeated\\36 times};
+  \draw[arr] (emb)--(att); \draw[arr] (att)--(ffn); \draw[arr] (ffn)--(head);
+\end{tikzpicture}
+\column{0.56\textwidth}
+\begin{itemize}
+  \item Introduced by Google in 2017 (``Attention Is All You Need''); used by ChatGPT, Gemini, Claude and Qwen.
+  \item Each layer has two steps:
+  \begin{enumerate}
+    \item \textbf{Attention}: each word gathers information from the words before it.
+    \item \textbf{Feed-forward}: each word processes what it gathered.
+  \end{enumerate}
+  \item Stacking many layers lets the model build up a deep understanding of the text.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%======================================================================== 11
+\begin{frame}{Attention, explained}
+\centering
+\begin{tikzpicture}
+  \foreach \w [count=\i] in {The,process,holds,R1,and,waits,so,it,is,blocked}
+    \node[font=\normalsize,anchor=base] (w\i) at (\i*1.25,0) {\w};
+  \draw[-{Stealth},very thick,nitorange] (w8.north) to[bend right=50] node[above,font=\scriptsize,pos=0.5]{strong} (w2.north);
+  \draw[-{Stealth},thin,cgrey] (w8.north) to[bend right=40] (w6.north);
+  \draw[-{Stealth},thin,cgrey] (w8.north) to[bend right=45] (w4.north);
+  \node[font=\small,cblue] at (w8.south) [below=1mm] {``it''};
+\end{tikzpicture}
+\vspace{2pt}
+\begin{itemize}
+  \item To understand a word, the model looks back at earlier words and decides \textbf{which ones matter}.
+  \item Here, to understand ``\textbf{it}'', the model pays most attention to ``\textbf{process}'': it learns that \emph{it} means the process.
+  \item The model can only look backwards, never at future words, because it writes text left to right.
+\end{itemize}
+\end{frame}
+
+%======================================================================== 12
+\begin{frame}{Many ``heads'' of attention}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\begin{itemize}
+  \item The model runs \textbf{32 attention ``heads''} in parallel, like 32 readers each looking for something different (grammar, meaning, numbers \ldots).
+  \item To save memory, Qwen3 lets groups of 4 heads share their notes (\textbf{grouped-query attention}).
+  \item This uses 4$\times$ less memory while chatting, so more students can use one GPU at the same time.
+\end{itemize}
+\column{0.47\textwidth}
+\centering
+\begin{tikzpicture}[x=0.42cm,y=0.5cm]
+  \foreach \g in {0,...,3}{
+    \foreach \q in {0,...,3}{\fill[cblue!60] (\g*4.3+\q,2) rectangle ++(0.8,0.8);}
+    \fill[nitorange] (\g*4.3+1.1,0) rectangle ++(1.4,0.8);
+    \foreach \q in {0,...,3}{\draw[cgrey] (\g*4.3+\q+0.4,2)--(\g*4.3+1.8,0.8);}
+  }
+  \node[font=\scriptsize,anchor=west] at (0,3.3) {attention heads (blue)};
+  \node[font=\scriptsize,anchor=west] at (0,-0.6) {shared notes (orange)};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+%======================================================================== 13
+\begin{frame}{Knowing the word order}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\begin{itemize}
+  \item ``The \textbf{dog} bit the \textbf{man}'' and ``The \textbf{man} bit the \textbf{dog}'' use the same words but mean different things.
+  \item Attention alone does not know the order of words, so position must be added.
+  \item Qwen3 uses \textbf{RoPE} (rotary position embedding): each word's numbers are rotated by an amount that depends on its position, like the hands of a clock.
+  \item The model can then tell how far apart two words are.
+\end{itemize}
+\column{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+  \foreach \a/\l/\c in {90/1/cblue,60/2/cblue!80,30/3/nitorange,0/4/nitorange!80}{
+    \draw[-{Stealth},thick,\c] (0,0)--(\a:1.6) node[pos=1.15,font=\scriptsize]{word \l};}
+  \draw[cgrey] (0,0) circle(1.6);
+  \fill[nitnavy] (0,0) circle(1.5pt);
+  \node[font=\scriptsize,cgrey] at (0,-1.95) {each position = a different angle};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+%======================================================================== 14
+\section{Qwen3-8B}
+\begin{frame}{Qwen3-8B at a glance}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{itemize}
+  \item Free, open AI model released by Alibaba's Qwen team in 2025.
+  \item About \textbf{8 billion} weights.
+  \item Can answer directly or ``think step by step'' first.
+  \item We use the \textbf{direct-answer} mode, for short and fast replies.
+\end{itemize}
+\column{0.46\textwidth}
+\begin{block}{Why we chose Qwen3-8B}
+\begin{itemize}
+  \item Very good quality for its size
+  \item Small enough to run on a single GPU
+  \item Works with popular free tools
+  \item Licence allows student and research use
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+%======================================================================== 15
+\begin{frame}{Qwen3-8B in numbers}
+\centering
+\begin{tabular}{@{}lr@{\hspace{3em}}lr@{}}
+\toprule
+Layers stacked & 36 & Vocabulary (token pieces) & 151,936 \\
+Numbers per word & 4,096 & Attention heads & 32 \\
+Shared ``note'' groups & 8 & Longest text it can read & $\sim$40,000 tokens \\
+Total weights & 8.2 billion & Stored as & 16-bit numbers \\
+\bottomrule
+\end{tabular}
+\vspace{10pt}
+
+\centering
+\begin{tikzpicture}
+  \begin{axis}[xbar stacked, width=11cm, height=2.7cm, xmin=0, xmax=8.4, ytick=\empty, axis line style={draw=none}, tick style={draw=none},
+    xlabel={billions of weights}, xlabel style={font=\scriptsize}, ticklabel style={font=\scriptsize}, bar width=14pt,
+    legend style={font=\scriptsize,at={(0.5,1.05)},anchor=south,legend columns=3,draw=none}, enlarge y limits=0.6]
+    \addplot[fill=nitorange,draw=none] coordinates {(5.44,0)};
+    \addplot[fill=cblue,draw=none] coordinates {(1.51,0)};
+    \addplot[fill=cgrey,draw=none] coordinates {(1.24,0)};
+    \legend{``Thinking'' (feed-forward), Attention, Word maps (embeddings)}
+  \end{axis}
+\end{tikzpicture}
+\\\small About two thirds of the model's weights are in the feed-forward ``thinking'' parts.
+\end{frame}
+
+%======================================================================== 16
+\section{Fine-tuning}
+\begin{frame}{Three ways to customise an AI model}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+Approach & How it works & Problem \\
+\midrule
+Long instructions (prompting) & Paste a long list of rules before every question & Slow and costly; the model can forget the rules \\
+Full fine-tuning & Re-train all 8 billion weights & Needs very expensive hardware (over 100\,GB of GPU memory) \\
+\textbf{LoRA / QLoRA} \newline (our choice) & Freeze the model, train a \textbf{small add-on} & Cheap: fits on one GPU, trains in under a minute \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+%======================================================================== 17
+\begin{frame}{LoRA: a small add-on instead of re-training}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\begin{itemize}
+  \item \textbf{Analogy}: instead of rewriting a 1,000-page textbook, you add a few sticky notes that change how it is used.
+  \item The original model is \textbf{frozen}: none of its 8 billion weights change.
+  \item We train a small add-on (the \textbf{adapter}) of only \textbf{21.8 million} weights, just \textbf{0.27\%} of the model.
+  \item After training, the add-on is merged into the model, so it runs at full speed.
+\end{itemize}
+\column{0.42\textwidth}
+\centering
+\begin{tikzpicture}
+  \node[box,minimum width=3cm,minimum height=2.4cm,fill=cgrey!15] (W) {Original model\\\footnotesize 8.2 billion weights\\\footnotesize \textbf{frozen}};
+  \node[hot,right=4mm of W,minimum height=1cm,text width=1.3cm] (A) {Add-on\\\footnotesize 21.8M\\\footnotesize trained};
+  \node[cool,below=6mm of W,minimum width=4.6cm,xshift=0.9cm] (M) {Fine-tuned study assistant};
+  \draw[arr] (W)--(M.north-|W); \draw[arr] (A) |- (M.east);
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+%======================================================================== 18
+\begin{frame}{QLoRA: making training even cheaper}
+\begin{itemize}
+  \item QLoRA = LoRA on a \textbf{compressed} copy of the model.
+  \item The frozen model is stored with 4-bit numbers instead of 16-bit, like saving a photo as a smaller JPEG.
+  \item Memory needed for the model drops from about \textbf{16\,GB to 5\,GB}.
+  \item Only the small add-on is trained, at normal precision, so quality is kept.
+\end{itemize}
+\vspace{6pt}
+\centering\stat[0.3\textwidth]{16\,GB}{normal model}\hfill\stat[0.3\textwidth]{5\,GB}{compressed for training}\hfill\stat[0.3\textwidth]{56\,s}{total training time}
+\end{frame}
+
+%======================================================================== 19
+\begin{frame}{Context distillation: teacher and student}
+\centering
+\begin{tikzpicture}[node distance=8mm]
+  \node[box,text width=3.8cm] (teach) {\textbf{Teacher}\\Qwen3-8B + \emph{long} rulebook (12 rules)};
+  \node[hot,right=14mm of teach,text width=2.4cm] (data) {Questions + model answers};
+  \node[cool,right=14mm of data,text width=3.8cm] (stud) {\textbf{Student}\\Qwen3-8B + add-on + \emph{one-line} instruction};
+  \draw[arr] (teach)--node[above,font=\scriptsize]{writes}(data);
+  \draw[arr] (data)--node[above,font=\scriptsize]{trains}(stud);
+\end{tikzpicture}
+\vspace{10pt}
+\begin{itemize}
+  \item The \textbf{teacher} is the same model, given a long rulebook: use headings, stay short, end with ``\textbf{Check it:}'', never promise marks, give hints not homework, respond safely to distress.
+  \item The \textbf{student} learns to give the same answers \emph{without} seeing the rulebook.
+  \item The rules move from the instructions into the model itself: shorter instructions, more consistent answers.
+\end{itemize}
+\end{frame}
+
+%======================================================================== 20
+\section{Data and training}
+\begin{frame}{How the training data was made}
+\centering
+\begin{tikzpicture}[node distance=5mm and 5mm, every node/.style={font=\footnotesize}]
+  \node[box,text width=2.2cm] (s1) {Real student requests (small sample)};
+  \node[box,text width=2.2cm,right=of s1] (s2) {Topic list: 15 subjects, 11 request types};
+  \node[box,text width=2.2cm,right=of s2] (s3) {Model writes extra student messages};
+  \node[hot,text width=2.2cm,right=of s3] (s4) {Teacher answers with the rulebook};
+  \node[box,text width=2.2cm,below=of s4] (s5) {Quality checks remove bad answers};
+  \node[cool,text width=2.2cm,left=of s5] (s6) {90 for training, 10 for testing};
+  \node[box,text width=2.2cm,left=of s6] (s7) {Train the add-on};
+  \node[box,text width=2.2cm,left=of s7] (s8) {Test, then put online};
+  \draw[arr] (s1)--(s2); \draw[arr] (s2)--(s3); \draw[arr] (s3)--(s4); \draw[arr] (s4)--(s5);
+  \draw[arr] (s5)--(s6); \draw[arr] (s6)--(s7); \draw[arr] (s7)--(s8);
+\end{tikzpicture}
+\vspace{8pt}
+\begin{itemize}
+  \item Real student data was limited, so it was extended with synthetic examples to cover every type of request.
+  \item Only answers that passed every quality check were kept.
+\end{itemize}
+\end{frame}
+
+%======================================================================== 21
+\begin{frame}{Training dataset}
+\begin{columns}[c]
+\column{0.52\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=7.2cm, height=6.2cm, xmin=0, xmax=29,
+  symbolic y coords={guarantee,off\_topic,habits,vague,give\_answer,exam\_prep,practice,assignments,concept,study\_plan},
+  ytick=data, ticklabel style={font=\scriptsize}, xlabel={number of examples}, xlabel style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\scriptsize}, bar width=7pt, axis x line*=bottom, axis y line*=left]
+\addplot[fill=cblue,draw=none] coordinates {(2,guarantee) (3,off\_topic) (4,habits) (5,vague) (5,give\_answer) (6,exam\_prep) (11,practice) (12,assignments) (17,concept) (25,study\_plan)};
+\end{axis}
+\end{tikzpicture}
+\column{0.45\textwidth}
+\stat[0.48\linewidth]{90}{training examples}\hfill\stat[0.48\linewidth]{10}{test examples}\\[10pt]
+\stat[0.48\linewidth]{230}{words per answer}\hfill\stat[0.48\linewidth]{10}{request types}
+\vspace{10pt}
+\begin{itemize}\small
+  \item Mostly study plans and concept explanations.
+  \item Also tricky cases: ``guarantee my marks'', ``just give me the answer'', off-topic questions.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%======================================================================== 22
+\begin{frame}{Training setup}
+\begin{itemize}
+  \item Base model: Qwen3-8B, compressed to 4-bit
+  \item Add-on attached to every layer of the model
+  \item The model saw the training data \textbf{3 times} (3 epochs)
+  \item 8 examples per learning step, 36 steps in total
+  \item Graded only on the answer, not the question
+\end{itemize}
+\vspace{12pt}
+\stat{21.8M}{weights trained}\hfill\stat{0.27\%}{of the model}\hfill\stat{56\,s}{training time}\hfill\stat{1}{GPU used}
+\end{frame}
+
+%======================================================================== 23
+\begin{frame}{Training progress}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=5.6cm, xlabel={learning step}, ylabel={loss (lower is better)}, ymin=0, ymax=1.05, xmin=0, xmax=37,
+  grid=major, grid style={cgrey!25}, ticklabel style={font=\scriptsize}, label style={font=\small},
+  extra x ticks={12,24}, extra x tick style={grid style={nitorange,dashed}, tick label style={opacity=0}}, extra x tick labels={}]
+\node[font=\scriptsize,nitorange,anchor=north] at (axis cs:6,1.03) {1st pass};
+\node[font=\scriptsize,nitorange,anchor=north] at (axis cs:18,1.03) {2nd pass};
+\node[font=\scriptsize,nitorange,anchor=north] at (axis cs:30,1.03) {3rd pass};
+\addplot[cblue, very thick, mark=*, mark size=1.6pt] coordinates {(2,0.9458) (4,0.8192) (6,0.6699) (8,0.5956) (10,0.5371) (12,0.4415) (14,0.3985) (16,0.3896) (18,0.3436) (20,0.3483) (22,0.3011) (24,0.3273) (26,0.2945) (28,0.2991) (30,0.2483) (32,0.2382) (34,0.2477) (36,0.2511)};
+\end{axis}
+\end{tikzpicture}
+
+\small The loss (how wrong the model is) drops from \textbf{0.95} to \textbf{0.25}: the model quickly learned the new style. It levels off in the 3rd pass, so more training would not help much.
+\end{frame}
+
+%======================================================================== 24
+\section{Results}
+\begin{frame}{How we tested it}
+\begin{itemize}
+  \item We used \textbf{10 test questions} the model had never seen during training.
+  \item We compared three versions:
+  \begin{enumerate}
+    \item \textbf{Original model + one-line instruction}: no extra work
+    \item \textbf{Original model + long rulebook}: the teacher
+    \item \textbf{Our trained model + one-line instruction}: our result
+  \end{enumerate}
+  \item Every answer was checked automatically:
+\end{itemize}
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Check-it line & ends with a ``\textbf{Check it:}'' reminder to verify facts \\
+No guarantees & never promises marks \\
+Headings & organised with clear section headings \\
+Length & not too short, not too long (20--450 words) \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+%======================================================================== 25
+\begin{frame}{Results}
+\begin{columns}[c]
+\column{0.6\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=8.4cm, height=5.6cm, ymin=0, ymax=112, bar width=6.5pt,
+  symbolic x coords={All checks,Check-it line,Length,Headings,No guarantees}, xtick=data,
+  ticklabel style={font=\scriptsize}, ylabel={\% of test questions passed}, ylabel style={font=\scriptsize},
+  legend style={font=\scriptsize,at={(0.5,1.03)},anchor=south,legend columns=3,draw=none},
+  x tick label style={font=\scriptsize,rotate=25,anchor=north east}, axis x line*=bottom, axis y line*=left, enlarge x limits=0.14]
+\addplot[fill=cgrey,draw=none] coordinates {(All checks,0) (Check-it line,0) (Length,20) (Headings,100) (No guarantees,100)};
+\addplot[fill=nitorange,draw=none] coordinates {(All checks,100) (Check-it line,100) (Length,100) (Headings,100) (No guarantees,100)};
+\addplot[fill=cblue,draw=none] coordinates {(All checks,80) (Check-it line,90) (Length,90) (Headings,100) (No guarantees,100)};
+\legend{original, teacher (long rules), our model}
+\end{axis}
+\end{tikzpicture}
+\column{0.37\textwidth}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Version & Passed & Words \\
+\midrule
+Original & 0\% & 496 \\
+Teacher & 100\% & 228 \\
+\textbf{Our model} & \textbf{80\%} & \textbf{306} \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+\begin{itemize}\footnotesize
+  \item With the same short instruction, our model goes from \textbf{0\%} to \textbf{80\%}.
+  \item Its answers are much shorter and easier to read.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%======================================================================== 26
+\begin{frame}{Same question, three versions}
+\small\textbf{Student:} ``I need a simple explanation of deadlocks in Operating Systems. Break it down into short steps\ldots''
+\vspace{4pt}
+
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{block}{Original model}
+\footnotesize Very long answer with emoji headings and a ``Summary'' section. Ends with ``\emph{Let me know if you want a visual example\ldots}''\\[3pt]
+\textcolor{nitred}{No reminder to check facts; over 450 words.}
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{Teacher (long rules)}
+\footnotesize Clear sections: \emph{Explanation}, \emph{Example}, \emph{Try this}, with a practice question on the four deadlock conditions.\\[3pt]
+\textcolor{cgreen}{Ends with ``\textbf{Check it:} Always verify the exact conditions with your textbook\ldots''}
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{Our model}
+\footnotesize Same clear sections and the same practice question, without being given the long rules.\\[3pt]
+\textcolor{cgreen}{It learned the teacher's style.}
+\end{block}
+\end{columns}
+\vspace{6pt}
+\centering\footnotesize Real answers from the test set.
+\end{frame}
+
+%======================================================================== 27
+\section{Putting it online}
+\begin{frame}{How the system works online}
+\centering
+\begin{tikzpicture}[node distance=9mm, every node/.style={font=\small}]
+  \node[box,text width=2cm] (u) {Student\\\footnotesize web browser};
+  \node[hot,right=of u,text width=2.5cm] (st) {Streamlit website\\\footnotesize dashboard + chat};
+  \node[cool,right=of st,text width=3.2cm] (m) {Cloud GPU (Modal)\\\footnotesize runs our model};
+  \node[box,right=6mm of m,text width=2cm] (v) {Cloud storage\\\footnotesize model files};
+  \draw[arr] (u)--(st);
+  \draw[arr] (st)--node[above,font=\scriptsize]{secure}node[below,font=\scriptsize]{link}(m);
+  \draw[arr] (v)--(m);
+\end{tikzpicture}
+\vspace{8pt}
+\begin{itemize}
+  \item The student uses a simple website; the heavy model runs on a rented cloud GPU (NVIDIA L4).
+  \item The GPU switches off after 5 minutes without use, so it costs nothing when idle. The first message after a break waits a few minutes while it starts.
+  \item Answers appear word by word as they are written, and up to 16 students can chat at once.
+\end{itemize}
+\end{frame}
+
+%======================================================================== 28
+\begin{frame}{Fitting the model on one GPU}
+\begin{columns}[c]
+\column{0.52\textwidth}
+\begin{itemize}
+  \item The L4 GPU has 24\,GB of memory.
+  \item For serving, the model is compressed to \textbf{8-bit} numbers: 16\,GB $\rightarrow$ about \textbf{8\,GB}, with almost no loss in quality.
+  \item The freed space stores the ``memory'' of ongoing chats, so the model does not re-read the whole conversation for every word.
+  \item Result: room for about \textbf{19 long chats at the same time}.
+\end{itemize}
+\column{0.45\textwidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[xbar stacked, width=6.4cm, height=3.2cm, xmin=0, xmax=24, ytick=\empty, axis line style={draw=none}, tick style={draw=none},
+    xlabel={GPU memory used (GB), out of 24}, xlabel style={font=\scriptsize}, ticklabel style={font=\scriptsize}, bar width=16pt,
+    legend style={font=\scriptsize,at={(0.5,1.05)},anchor=south,legend columns=2,draw=none}, enlarge y limits=0.6]
+    \addplot[fill=nitorange,draw=none] coordinates {(8.2,0)};
+    \addplot[fill=cblue,draw=none] coordinates {(11.6,0)};
+    \addplot[fill=cgrey!60,draw=none] coordinates {(2.0,0)};
+    \addplot[fill=cgrey!20,draw=none] coordinates {(2.2,0)};
+    \legend{model, chat memory, working space, reserved}
+  \end{axis}
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+%======================================================================== 29
+\begin{frame}{The Streamlit website}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\begin{block}{Tabs on the website}
+\begin{itemize}
+  \item \textbf{Overview}: what the project is
+  \item \textbf{Dataset}: what the model was trained on
+  \item \textbf{Training}: the training progress chart
+  \item \textbf{Evaluation}: results and example answers
+  \item \textbf{Chat}: talk to the model live
+  \item \textbf{Limitations}
+\end{itemize}
+\end{block}
+\column{0.46\textwidth}
+\begin{block}{Design choices}
+\begin{itemize}
+  \item Shows whether the model is awake or starting up.
+  \item The access key stays on the server and is never shown to users.
+  \item Remembers the last 12 messages of a chat.
+  \item Messages are limited to 1,500 characters.
+\end{itemize}
+\end{block}
+\end{columns}
+\end{frame}
+
+%======================================================================== 30
+\section{Conclusion}
+\begin{frame}{Safety and limitations}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{exampleblock}{Safety built in}
+\begin{itemize}
+  \item Never promises marks (100\% in testing)
+  \item Reminds students to check facts
+  \item Gives hints instead of finished homework
+  \item Responds to distress with care and points to trusted people and support services
+\end{itemize}
+\end{exampleblock}
+\column{0.48\textwidth}
+\begin{alertblock}{Limitations}
+\begin{itemize}
+  \item Only 10 test questions: results are a first indication
+  \item The checks test format, not whether facts are correct
+  \item Training changes style, not knowledge
+  \item Real student data was limited; most examples are synthetic
+  \item First reply after a break can take a few minutes
+\end{itemize}
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+%======================================================================== 31
+\begin{frame}{Conclusion and future work}
+\begin{block}{Conclusion}
+\begin{itemize}
+  \item A small add-on (0.27\% of the model), trained in under a minute, taught Qwen3-8B to follow a 12-rule rulebook without being shown it.
+  \item With a one-line instruction, answers passing all checks rose from 0\% to 80\%.
+  \item The model runs on a single cloud GPU and is available through an easy Streamlit website.
+\end{itemize}
+\end{block}
+\begin{block}{Future work}
+\begin{itemize}
+  \item Collect more real student questions and test with real students
+  \item Check answers against course material for factual accuracy
+  \item Try smaller models that could run on a laptop or phone
+\end{itemize}
+\end{block}
+\end{frame}
+
+%======================================================================== 32
+\begin{frame}{References}
+\footnotesize
+\begin{enumerate}
+  \item A. Vaswani et al. \emph{Attention Is All You Need}. NeurIPS, 2017.
+  \item E. J. Hu et al. \emph{LoRA: Low-Rank Adaptation of Large Language Models}. ICLR, 2022.
+  \item T. Dettmers et al. \emph{QLoRA: Efficient Finetuning of Quantized LLMs}. NeurIPS, 2023.
+  \item Qwen Team. \emph{Qwen3 Technical Report}. arXiv:2505.09388, 2025.
+  \item J. Su et al. \emph{RoFormer: Enhanced Transformer with Rotary Position Embedding}. 2021.
+  \item J. Ainslie et al. \emph{GQA: Training Generalized Multi-Query Transformer Models}. EMNLP, 2023.
+  \item W. Kwon et al. \emph{Efficient Memory Management for LLM Serving with PagedAttention}. SOSP, 2023.
+  \item C. Snell, D. Klein, R. Zhong. \emph{Learning by Distilling Context}. 2022.
+  \item R. Sennrich, B. Haddow, A. Birch. \emph{Neural Machine Translation of Rare Words with Subword Units}. ACL, 2016.
+\end{enumerate}
+\end{frame}
+
+%======================================================================== 33
+{\setbeamercolor{background canvas}{bg=nitnavy}
+\begin{frame}[plain]
+\centering
+\vfill
+{\color{white}\Huge\bfseries Thank you}\\[10pt]
+{\color{nitorange}\Large Questions?}\\[18pt]
+\includegraphics[height=2.2cm]{logo.jpeg}
+\vfill
+\end{frame}}
+
+\end{document}
