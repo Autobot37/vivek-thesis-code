@@ -473,7 +473,7 @@ This is to certify that the project report entitled \enquote{\textbf{\ul\ttitle}
 \vfill
 \renewcommand{\arraystretch}{0.75}
 %\begin{tabularx}{\textwidth}{|l|>{\raggedleft\arraybackslash}X|}
-\begin{tabu} to \textwidth{X[l]X[1.15c]}
+\begin{tabu} to \textwidth{lX[c]}
 &\supname\\
 Date: \datesign&\deptname\\
 Place: \placesh&\univname\\                                                                                                                &\placeln\\
