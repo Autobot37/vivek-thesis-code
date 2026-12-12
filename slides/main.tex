@@ -72,7 +72,7 @@
 \begin{columns}[T]
 \column{0.48\textwidth}
 \begin{enumerate}
-  \item Motivation and objectives
+  \item Motivation, survey and objectives
   \item How computers understand text
   \item How a language model works
   \item The Qwen3-8B model
@@ -102,6 +102,33 @@
   \end{itemize}
   \item \alert{Question:} can a free, open AI model be cheaply taught to behave like a careful, well-organised study assistant?
 \end{itemize}
+\end{frame}
+
+%------------------------------------------------------------------------ survey
+\begin{frame}{Our student survey}
+We ran a short, anonymous survey of engineering students using Google Forms. It showed two clear points:
+\begin{enumerate}
+  \item \alert{Students depend on AI tools} for their studies: most use AI chatbots regularly to understand topics, prepare for exams and get help with assignments.
+  \item \alert{General chatbots do not really help with stress.} Students were not satisfied with how general chatbots handle questions about exam stress, pressure, anxiety or feeling low.
+\end{enumerate}
+\vspace{4pt}
+\begin{block}{So what did we do?}
+Because students already rely on AI, the answer should be a \textbf{better, specialised assistant}. We therefore fine-tuned \textbf{Qwen3-8B} to give structured study help and to respond to stress-related messages calmly and safely, pointing students to real support when needed.
+\end{block}
+\end{frame}
+
+\newcommand{\surveychart}[2]{%
+  \IfFileExists{Pictures/#1}%
+    {\includegraphics[width=\linewidth,height=0.55\textheight,keepaspectratio]{#1}}%
+    {\fbox{\parbox[c][0.5\textheight][c]{0.9\linewidth}{\centering\small\color{gray}Google Forms chart\\(save as \texttt{Pictures/\detokenize{#1}})}}}%
+  \\[4pt]{\small #2}}
+\begin{frame}{Survey results}
+\begin{columns}[T]
+\column{0.48\textwidth}\centering
+\surveychart{survey_ai.png}{Students who depend on AI for study}
+\column{0.48\textwidth}\centering
+\surveychart{survey_chatbot.png}{Satisfaction with general chatbots for stress-related questions}
+\end{columns}
 \end{frame}
 
 %======================================================================== 4
